@@ -9,8 +9,15 @@ x-php: &php
       GID: ${GID:-1000}
       INSTALL_XDEBUG: ${INSTALL_XDEBUG:-false}
   image: vue-laravel-starter/php:dev
+  environment:
+    COMPOSER_HOME: /var/www/.composer
   volumes:
     - ./backend:/var/www/backend
+    # vendor/ lives in a volume: reading thousands of files over a Windows/macOS
+    # bind mount makes every request seconds slower. Run `composer install` on
+    # the host as well if your IDE needs vendor/ for autocompletion.
+    - vendor:/var/www/backend/vendor
+    - composer_cache:/var/www/.composer
   restart: unless-stopped
 
 services:
@@ -27,13 +34,14 @@ services:
       interval: 5s
       timeout: 3s
       retries: 3
-      # First boot runs composer install on a bind mount (slow on Windows/macOS).
+      # First boot runs composer install (a few minutes on a cold cache).
       start_period: 15m
       start_interval: 5s
 
   queue:
     <<: *php
     environment:
+      COMPOSER_HOME: /var/www/.composer
       APP_SETUP: "false"
     command: ["php", "artisan", "queue:work", "--tries=3", "--sleep=1"]
     depends_on:
@@ -111,6 +119,8 @@ services:
     restart: unless-stopped
 
 volumes:
+  vendor:
+  composer_cache:
   mysql:
   redis:
   node_modules:

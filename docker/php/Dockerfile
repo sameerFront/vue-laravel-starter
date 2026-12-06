@@ -19,9 +19,12 @@ COPY docker/php/php.ini /usr/local/etc/php/conf.d/zz-app.ini
 COPY docker/php/entrypoint.sh /usr/local/bin/app-entrypoint
 
 # Run as www-data mapped to the host user so generated files stay editable.
+# Volume mount points are pre-created so new named volumes inherit www-data ownership.
 RUN groupmod -o -g "${GID}" www-data \
     && usermod -o -u "${UID}" -g "${GID}" www-data \
-    && chmod +x /usr/local/bin/app-entrypoint
+    && chmod +x /usr/local/bin/app-entrypoint \
+    && mkdir -p /var/www/backend/vendor /var/www/.composer \
+    && chown -R www-data:www-data /var/www
 
 WORKDIR /var/www/backend
 USER www-data
