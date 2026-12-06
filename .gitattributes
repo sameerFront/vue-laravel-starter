@@ -1,0 +1,20 @@
+# Normalize line endings: LF in the repo and working tree (Docker/shell safe)
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# Exclude from GitHub language stats / exports
+/docs export-ignore
+/.github export-ignore

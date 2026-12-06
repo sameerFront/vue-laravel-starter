@@ -1,0 +1,26 @@
+name: Feature / task
+description: A planned feature or task
+labels: ["type:feature"]
+body:
+  - type: input
+    id: task-id
+    attributes:
+      label: Task ID
+      placeholder: P1-W1-01
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Testable conditions for "done".
+    validations:
+      required: true
+  - type: input
+    id: depends
+    attributes:
+      label: Depends on

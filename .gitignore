@@ -1,0 +1,24 @@
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+!.env.testing.example
+
+# Dependencies
+vendor/
+node_modules/
+
+# Build & coverage
+dist/
+coverage/
+build/
+*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
