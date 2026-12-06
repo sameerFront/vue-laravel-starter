@@ -22,14 +22,19 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "php", "-r", "exit(file_exists('vendor/autoload.php') && file_exists('.env') ? 0 : 1);"]
+      # Healthy once the entrypoint has installed vendor/ and generated APP_KEY.
+      test: ["CMD", "php", "-r", "exit(is_file('vendor/autoload.php') && preg_match('#^APP_KEY=base64:[A-Za-z0-9+/=]{44}$$#m', (string) @file_get_contents('.env')) ? 0 : 1);"]
       interval: 5s
       timeout: 3s
-      retries: 60
-      start_period: 10s
+      retries: 3
+      # First boot runs composer install on a bind mount (slow on Windows/macOS).
+      start_period: 15m
+      start_interval: 5s
 
   queue:
     <<: *php
+    environment:
+      APP_SETUP: "false"
     command: ["php", "artisan", "queue:work", "--tries=3", "--sleep=1"]
     depends_on:
       app:
@@ -49,8 +54,9 @@ services:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:5173/"]
       interval: 5s
       timeout: 3s
-      retries: 60
-      start_period: 20s
+      retries: 3
+      start_period: 10m
+      start_interval: 5s
     restart: unless-stopped
 
   nginx:
