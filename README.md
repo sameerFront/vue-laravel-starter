@@ -1,6 +1,6 @@
-# Laravel + Vue RTL Starter Kit
+# Vue + Laravel Starter Kit
 
-A production-ready Laravel + Vue 3 (TypeScript) starter kit with first-class Arabic (RTL) and English (LTR) support.
+A production-ready Vue 3 (TypeScript) + Laravel starter kit with first-class Arabic (RTL) and English (LTR) support.
 
 > 🚧 Work in progress. See the [roadmap](#roadmap).
 

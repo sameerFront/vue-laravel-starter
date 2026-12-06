@@ -1,4 +1,4 @@
-name: laravel-vue-rtl-starter
+name: vue-laravel-starter
 
 x-php: &php
   build:
@@ -8,7 +8,7 @@ x-php: &php
       UID: ${UID:-1000}
       GID: ${GID:-1000}
       INSTALL_XDEBUG: ${INSTALL_XDEBUG:-false}
-  image: laravel-vue-rtl-starter/php:dev
+  image: vue-laravel-starter/php:dev
   volumes:
     - ./backend:/var/www/backend
   restart: unless-stopped
