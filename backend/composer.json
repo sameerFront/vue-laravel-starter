@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "sameerfront/laravel-vue-rtl-starter",
+    "name": "sameerfront/vue-laravel-starter",
     "type": "project",
-    "description": "Laravel API for the Laravel + Vue RTL starter kit.",
+    "description": "Laravel API for the Vue + Laravel starter kit.",
     "keywords": [
         "laravel",
         "vue",
