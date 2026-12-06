@@ -1,0 +1,126 @@
+name: vue-laravel-starter
+
+x-php: &php
+  build:
+    context: .
+    dockerfile: docker/php/Dockerfile
+    args:
+      UID: ${UID:-1000}
+      GID: ${GID:-1000}
+      INSTALL_XDEBUG: ${INSTALL_XDEBUG:-false}
+  image: vue-laravel-starter/php:dev
+  environment:
+    COMPOSER_HOME: /var/www/.composer
+  volumes:
+    - ./backend:/var/www/backend
+    # vendor/ lives in a volume: reading thousands of files over a Windows/macOS
+    # bind mount makes every request seconds slower. Run `composer install` on
+    # the host as well if your IDE needs vendor/ for autocompletion.
+    - vendor:/var/www/backend/vendor
+    - composer_cache:/var/www/.composer
+  restart: unless-stopped
+
+services:
+  app:
+    <<: *php
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # Healthy once the entrypoint has installed vendor/ and generated APP_KEY.
+      test: ["CMD", "php", "-r", "exit(is_file('vendor/autoload.php') && preg_match('#^APP_KEY=base64:[A-Za-z0-9+/=]{44}$$#m', (string) @file_get_contents('.env')) ? 0 : 1);"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      # First boot runs composer install (a few minutes on a cold cache).
+      start_period: 15m
+      start_interval: 5s
+
+  queue:
+    <<: *php
+    environment:
+      COMPOSER_HOME: /var/www/.composer
+      APP_SETUP: "false"
+    command: ["php", "artisan", "queue:work", "--tries=3", "--sleep=1"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  node:
+    image: node:24-alpine
+    working_dir: /app
+    command: ["sh", "-c", "npm ci --no-audit --no-fund && npm run dev"]
+    environment:
+      VITE_HMR_CLIENT_PORT: ${APP_PORT:-8080}
+      VITE_USE_POLLING: ${VITE_USE_POLLING:-true}
+    volumes:
+      - ./frontend:/app
+      - node_modules:/app/node_modules
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:5173/"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+      start_period: 10m
+      start_interval: 5s
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.29-alpine
+    ports:
+      - "${APP_PORT:-8080}:80"
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./backend:/var/www/backend:ro
+    depends_on:
+      app:
+        condition: service_healthy
+      node:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-laravel}
+      MYSQL_USER: ${DB_USERNAME:-laravel}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+    ports:
+      # 3307 on the host avoids clashing with a local (e.g. XAMPP) MySQL.
+      - "${FORWARD_DB_PORT:-3307}:3306"
+    volumes:
+      - mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
+    restart: unless-stopped
+
+volumes:
+  vendor:
+  composer_cache:
+  mysql:
+  redis:
+  node_modules:
