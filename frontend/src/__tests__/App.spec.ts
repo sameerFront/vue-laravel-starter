@@ -15,6 +15,6 @@ describe('App', () => {
     const wrapper = mount(App, { global: { plugins: [router] } })
     await flushPromises()
 
-    expect(wrapper.text()).toContain('Laravel + Vue RTL Starter')
+    expect(wrapper.text()).toContain('Vue + Laravel Starter')
   })
 })

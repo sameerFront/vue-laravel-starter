@@ -10,7 +10,7 @@ onMounted(check)
 
 <template>
   <main class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-6 px-6 text-start">
-    <h1 class="text-3xl font-bold">Laravel + Vue RTL Starter</h1>
+    <h1 class="text-3xl font-bold">Vue + Laravel Starter</h1>
     <p class="text-gray-600">Foundation is up. Features land wave by wave.</p>
 
     <section class="rounded-lg border p-4" aria-live="polite">
