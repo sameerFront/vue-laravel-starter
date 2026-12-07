@@ -243,3 +243,16 @@ it('uses a small, constant number of queries regardless of the user count', func
 
     expect($queries)->toBe(4);
 })->with([20, 200]);
+
+it('ignores soft-deleted users and busts the cache on restore', function () {
+    $viewer = dashboardViewer();
+    $deleted = User::factory()->regular()->create();
+    User::factory()->regular()->create();
+
+    $deleted->delete();
+    expect(fetchDashboardStats($viewer)['total_users'])->toBe(2)
+        ->and(fetchDashboardStats($viewer)['users_by_role']['user'])->toBe(1);
+
+    $deleted->restore();
+    expect(fetchDashboardStats($viewer)['total_users'])->toBe(3);
+});

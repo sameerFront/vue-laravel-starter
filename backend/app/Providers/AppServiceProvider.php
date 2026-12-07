@@ -40,10 +40,6 @@ class AppServiceProvider extends ServiceProvider
 
         User::created($forget);
         User::deleted($forget);
-
-        // "restored" only exists once User uses SoftDeletes.
-        if (method_exists(User::class, 'restored')) {
-            User::restored($forget);
-        }
+        User::restored($forget);
     }
 }
