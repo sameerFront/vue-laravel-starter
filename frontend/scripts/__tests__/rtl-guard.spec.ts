@@ -65,6 +65,9 @@ describe('findPhysicalClasses', () => {
     'border-l-red-500',
     'rounded-l-lg',
     'rounded-tr',
+    'data-[side=left]:left-0',
+    '[&>svg]:mr-2',
+    'group-data-[state=open]:pl-4',
   ])('flags %s', (cls) => {
     expect(classesIn(`<div class="flex ${cls} gap-2">`)).toEqual([cls])
   })
@@ -81,6 +84,12 @@ describe('findPhysicalClasses', () => {
     'rounded-e-lg',
   ])('allows logical utility %s', (cls) => {
     expect(classesIn(`<div class="${cls}">`)).toEqual([])
+  })
+
+  it('ignores non-directional utilities behind arbitrary variants', () => {
+    expect(
+      classesIn('<div class="data-[side=left]:slide-in-from-right-2 [&>svg]:size-4">'),
+    ).toEqual([])
   })
 
   it('allows explicit rtl: and ltr: variants', () => {
