@@ -2,6 +2,8 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 
+import { useLocaleStore } from '@/stores/locale'
+
 import HomePage from '../HomePage.vue'
 
 describe('HomePage', () => {
@@ -46,5 +48,24 @@ describe('HomePage', () => {
     await toggle.trigger('click')
     expect(toggle.text()).toContain('system')
     expect(localStorage.getItem('theme')).toBe('system')
+  })
+
+  it('renders in Arabic after switching the locale', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: () => Promise.resolve({ status: 'ok', services: { database: 'ok', redis: 'down' } }),
+      }),
+    )
+    await useLocaleStore().setLocale('ar')
+
+    const wrapper = mount(HomePage)
+    await flushPromises()
+
+    expect(wrapper.get('h1').text()).toBe('قالب Vue + Laravel')
+    expect(wrapper.get('[data-test="health-ok"]').text()).toContain('قاعدة البيانات: يعمل')
+    expect(wrapper.get('[data-test="health-ok"]').text()).toContain('Redis: متوقف')
+    expect(wrapper.get('[data-test="theme-toggle"]').text()).toContain('المظهر')
   })
 })

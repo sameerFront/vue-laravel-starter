@@ -1,5 +1,11 @@
+import { config } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, vi } from 'vitest'
+
+import { DEFAULT_LOCALE, i18n } from '@/plugins/i18n'
+
+// Every mounted component can use $t / useI18n.
+config.global.plugins = [i18n]
 
 /**
  * jsdom has no `matchMedia`. Install a controllable stub: tests can flip the
@@ -46,5 +52,8 @@ beforeEach(() => {
   localStorage.clear()
   document.documentElement.className = ''
   document.documentElement.removeAttribute('style')
+  document.documentElement.lang = DEFAULT_LOCALE
+  document.documentElement.dir = 'ltr'
+  i18n.global.locale.value = DEFAULT_LOCALE
   setActivePinia(createPinia())
 })
