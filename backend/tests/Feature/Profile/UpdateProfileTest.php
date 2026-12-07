@@ -1,7 +1,7 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Notifications\Auth\QueuedVerifyEmail;
 use Illuminate\Support\Facades\Notification;
 
 beforeEach(function () {
@@ -42,7 +42,7 @@ it('clears verification and sends a verification email when the email changes', 
         ->email->toBe('new@example.com')
         ->email_verified_at->toBeNull();
 
-    Notification::assertSentTo($user, VerifyEmail::class);
+    Notification::assertSentTo($user, QueuedVerifyEmail::class);
 });
 
 it('keeps verification and sends nothing when the email is unchanged', function () {

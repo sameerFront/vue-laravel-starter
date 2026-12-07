@@ -2,7 +2,7 @@
 
 use App\Enums\Role;
 use App\Models\User;
-use Illuminate\Auth\Notifications\VerifyEmail;
+use App\Notifications\Auth\QueuedVerifyEmail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Spatie\Activitylog\Models\Activity;
@@ -145,7 +145,7 @@ it('clears verification and sends a verification email when the email changes', 
 
     expect($this->target->fresh()->hasVerifiedEmail())->toBeFalse();
 
-    Notification::assertSentTo($this->target, VerifyEmail::class);
+    Notification::assertSentTo($this->target, QueuedVerifyEmail::class);
 });
 
 it('keeps verification and sends nothing when the email is unchanged', function () {

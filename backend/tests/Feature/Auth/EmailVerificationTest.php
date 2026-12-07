@@ -1,9 +1,9 @@
 <?php
 
 use App\Models\User;
+use App\Notifications\Auth\QueuedVerifyEmail;
 use App\Support\FrontendUrl;
 use Illuminate\Auth\Events\Verified;
-use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Route;
@@ -33,7 +33,7 @@ it('sends a verification email on registration', function () {
         'password_confirmation' => 'password123',
     ])->assertCreated()->assertJsonPath('data.email_verified_at', null);
 
-    Notification::assertSentTo(User::firstWhere('email', 'sara@example.com'), VerifyEmail::class);
+    Notification::assertSentTo(User::firstWhere('email', 'sara@example.com'), QueuedVerifyEmail::class);
 });
 
 it('links verification emails to the SPA', function () {
@@ -99,7 +99,7 @@ it('resends the verification email', function () {
     $this->actingAs($user, 'web')->fromSpa()->postJson('/api/email/verification-notification')
         ->assertAccepted();
 
-    Notification::assertSentTo($user, VerifyEmail::class);
+    Notification::assertSentTo($user, QueuedVerifyEmail::class);
 });
 
 it('does not resend to verified users', function () {
@@ -137,7 +137,7 @@ it('sends the verification email in Arabic when asked in Arabic', function () {
         ->assertAccepted()
         ->assertJsonPath('message', 'تم إرسال رابط تأكيد جديد إلى بريدك الإلكتروني.');
 
-    Notification::assertSentTo($user, VerifyEmail::class, function (VerifyEmail $notification) use ($user) {
+    Notification::assertSentTo($user, QueuedVerifyEmail::class, function (QueuedVerifyEmail $notification) use ($user) {
         expect($notification->toMail($user)->subject)->toBe('تأكيد بريدك الإلكتروني');
 
         return true;
