@@ -19,6 +19,8 @@ const en = {
     // Shown when a request fails for a reason other than validation.
     unexpectedError: 'Something went wrong. Please try again.',
     networkError: "Can't reach the server. Check your connection and try again.",
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
   },
   app: {
     name: 'Vue + Laravel Starter',
