@@ -4,7 +4,9 @@ use App\Models\User;
 use App\Notifications\Auth\QueuedResetPassword;
 use App\Notifications\Auth\QueuedVerifyEmail;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Notifications\ChannelManager;
 use Illuminate\Notifications\SendQueuedNotifications;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Queue;
 
 beforeEach(function () {
@@ -34,6 +36,33 @@ it('pushes the verification email to the queue on registration', function () {
         fn (SendQueuedNotifications $job) => $job->notification instanceof QueuedVerifyEmail,
     );
 });
+
+it('sends queued auth emails in the language of the request', function (string $endpoint, string $notification, string $subject) {
+    Queue::fake();
+    config(['mail.default' => 'array']);
+    $user = User::factory()->unverified()->create();
+
+    // forgot-password is for guests; resending the verification needs a session.
+    $request = $endpoint === '/api/forgot-password' ? $this : $this->actingAs($user, 'web');
+    $request->fromSpa()
+        ->postJson($endpoint, ['email' => $user->email], ['Accept-Language' => 'ar'])
+        ->assertSuccessful();
+
+    $job = Queue::pushed(SendQueuedNotifications::class)
+        ->first(fn (SendQueuedNotifications $job) => $job->notification instanceof $notification);
+
+    expect($job?->notification->locale)->toBe('ar');
+
+    // The worker runs with the default locale; the stored one must win.
+    App::setLocale('en');
+    $job->handle(app(ChannelManager::class));
+
+    $sent = app('mailer')->getSymfonyTransport()->messages()->first()->getOriginalMessage();
+    expect($sent->getSubject())->toBe($subject);
+})->with([
+    'verify email' => ['/api/email/verification-notification', QueuedVerifyEmail::class, 'تأكيد بريدك الإلكتروني'],
+    'reset password' => ['/api/forgot-password', QueuedResetPassword::class, 'إعادة تعيين كلمة المرور'],
+]);
 
 it('pushes the reset email to the queue', function () {
     Queue::fake();
