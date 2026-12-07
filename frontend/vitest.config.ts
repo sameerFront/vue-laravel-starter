@@ -11,6 +11,9 @@ export default defineConfig((env) =>
         exclude: [...configDefaults.exclude, 'e2e/**'],
         root: fileURLToPath(new URL('./', import.meta.url)),
         restoreMocks: true,
+        // The first test that lazy-loads a route component (and its Vue/Tailwind
+        // transforms) can exceed the 5 s default on a busy machine or CI runner.
+        testTimeout: 15_000,
         setupFiles: ['./src/__tests__/setup.ts'],
         coverage: {
           provider: 'v8',
