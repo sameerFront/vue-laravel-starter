@@ -85,6 +85,13 @@ return [
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*
+    | Locales the API can respond in, negotiated from the Accept-Language
+    | header by the SetLocale middleware.
+    */
+
+    'supported_locales' => ['en', 'ar'],
+
+    /*
     |--------------------------------------------------------------------------
     | Encryption Key
     |--------------------------------------------------------------------------
