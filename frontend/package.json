@@ -24,6 +24,7 @@
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@lucide/vue": "^1.88.0",
     "@vueuse/core": "^15.1.0",
+    "apexcharts": "^8.10.0",
     "axios": "^1.22.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -34,7 +35,8 @@
     "vue": "^3.5.42",
     "vue-i18n": "^11.4.26",
     "vue-router": "^5.3.1",
-    "vue-sonner": "^2.0.9"
+    "vue-sonner": "^2.0.9",
+    "vue3-apexcharts": "^1.11.3"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
