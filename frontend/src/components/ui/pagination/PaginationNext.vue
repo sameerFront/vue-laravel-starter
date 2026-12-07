@@ -14,14 +14,17 @@ const props = withDefaults(
     PaginationNextProps & {
       size?: ButtonVariants['size']
       class?: HTMLAttributes['class']
+      /** Button text (visually hidden below `sm`); pass a translated string. */
+      label?: string
     }
   >(),
   {
     size: 'default',
+    label: 'Next',
   },
 )
 
-const delegatedProps = reactiveOmit(props, 'class', 'size')
+const delegatedProps = reactiveOmit(props, 'class', 'size', 'label')
 const forwarded = useForwardProps(delegatedProps)
 </script>
 
@@ -32,8 +35,8 @@ const forwarded = useForwardProps(delegatedProps)
     v-bind="forwarded"
   >
     <slot>
-      <span class="hidden sm:block">Next</span>
-      <ChevronRightIcon data-icon="inline-end" class="rtl:rotate-180" />
+      <span class="sr-only sm:not-sr-only">{{ label }}</span>
+      <ChevronRightIcon data-icon="inline-end" class="rtl:rotate-180" aria-hidden="true" />
     </slot>
   </PaginationNext>
 </template>

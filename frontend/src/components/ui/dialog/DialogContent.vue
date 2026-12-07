@@ -15,15 +15,21 @@ defineOptions({
 
 const props = withDefaults(
   defineProps<
-    DialogContentProps & { class?: HTMLAttributes['class']; showCloseButton?: boolean }
+    DialogContentProps & {
+      class?: HTMLAttributes['class']
+      showCloseButton?: boolean
+      /** Accessible name of the close button; pass a translated string. */
+      closeLabel?: string
+    }
   >(),
   {
     showCloseButton: true,
+    closeLabel: 'Close',
   },
 )
 const emits = defineEmits<DialogContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class')
+const delegatedProps = reactiveOmit(props, 'class', 'showCloseButton', 'closeLabel')
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
@@ -45,8 +51,8 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
       <DialogClose v-if="showCloseButton" data-slot="dialog-close" as-child>
         <Button variant="ghost" class="absolute top-2 end-2" size="icon-sm">
-          <XIcon />
-          <span class="sr-only">Close</span>
+          <XIcon aria-hidden="true" />
+          <span class="sr-only">{{ closeLabel }}</span>
         </Button>
       </DialogClose>
     </DialogContent>
