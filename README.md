@@ -20,7 +20,7 @@ Requirements: Docker with Compose v2. Nothing else needs to be installed on the 
 git clone https://github.com/sameerFront/vue-laravel-starter.git
 cd vue-laravel-starter
 docker compose up -d --build
-docker compose exec app php artisan migrate
+docker compose exec app php artisan migrate --seed
 ```
 
 The first boot installs Composer and npm dependencies and creates `backend/.env` with a fresh `APP_KEY` (about a minute).
@@ -31,6 +31,14 @@ The first boot installs Composer and npm dependencies and creates `backend/.env`
 | http://localhost:8080/api/health | API health check (database + Redis) |
 | http://localhost:8025 | Mailpit (catches all outgoing email) |
 | `localhost:3307` | MySQL (`laravel` / `secret`) |
+
+Demo accounts (password `password`):
+
+| Email | Role |
+|---|---|
+| admin@example.com | Admin (all permissions) |
+| manager@example.com | Manager (no user deletion) |
+| user@example.com | User (dashboard only) |
 
 To change host ports or database credentials, copy `.env.example` to `.env` in the project root before the first `up`.
 
@@ -56,8 +64,9 @@ docker compose exec node npm run test:coverage
 
 ## Roadmap
 - [x] Foundation: Docker, skeletons, linting, tests, CI
-- [ ] Auth (Sanctum SPA), roles & permissions
-- [ ] RTL/LTR switching, dark mode, dashboard
+- [x] Auth API (Sanctum SPA), roles & permissions, Arabic API messages
+- [x] RTL/LTR switching, dark mode, UI kit, typed API client
+- [ ] Auth pages, dashboard layout
 - [ ] Users management, profile, activity log
 - [ ] v1.0.0
 
