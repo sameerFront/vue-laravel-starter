@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Role;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -39,6 +40,19 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, LogsActivity, Notifiable, SoftDeletes;
+
+    public function isAdmin(): bool
+    {
+        return $this->hasRole(Role::Admin->value);
+    }
+
+    /**
+     * Whether this user is the only remaining (non-deleted) administrator.
+     */
+    public function isLastAdmin(): bool
+    {
+        return $this->isAdmin() && self::role(Role::Admin->value)->count() === 1;
+    }
 
     /**
      * Audit trail for profile changes (created / updated / deleted, log "users").
