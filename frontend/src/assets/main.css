@@ -127,3 +127,10 @@
     @apply font-sans;
   }
 }
+
+@layer base {
+  /* Arabic text uses IBM Plex Sans Arabic (loaded in main.ts); its Latin glyphs match. */
+  html:lang(ar) {
+    font-family: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+  }
+}
