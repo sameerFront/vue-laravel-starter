@@ -101,9 +101,9 @@ const meta = computed(() => result.value?.meta ?? null)
 const showSkeleton = computed(() => loading.value || (!failed.value && !result.value))
 const pageStatus = computed(() =>
   meta.value
-    ? t('activity.pagination.status', {
+    ? t('dataTable.pageOf', {
         page: number(meta.value.current_page),
-        total: number(meta.value.last_page),
+        pages: number(meta.value.last_page),
       })
     : '',
 )
@@ -215,18 +215,15 @@ const pageStatus = computed(() =>
       @update:page="(next: number) => updateQuery({ event: eventFilter, page: next })"
     >
       <PaginationContent class="w-full justify-between gap-4">
-        <PaginationPrevious
-          :aria-label="t('activity.pagination.previousPage')"
-          data-test="page-previous"
-        >
+        <PaginationPrevious :aria-label="t('dataTable.previousPage')" data-test="page-previous">
           <ChevronLeftIcon data-icon="inline-start" class="rtl:rotate-180" aria-hidden="true" />
-          <span class="hidden sm:block">{{ t('activity.pagination.previous') }}</span>
+          <span class="hidden sm:block">{{ t('dataTable.previous') }}</span>
         </PaginationPrevious>
         <p class="text-muted-foreground text-sm" aria-live="polite" data-test="page-status">
           {{ pageStatus }}
         </p>
-        <PaginationNext :aria-label="t('activity.pagination.nextPage')" data-test="page-next">
-          <span class="hidden sm:block">{{ t('activity.pagination.next') }}</span>
+        <PaginationNext :aria-label="t('dataTable.nextPage')" data-test="page-next">
+          <span class="hidden sm:block">{{ t('dataTable.next') }}</span>
           <ChevronRightIcon data-icon="inline-end" class="rtl:rotate-180" aria-hidden="true" />
         </PaginationNext>
       </PaginationContent>

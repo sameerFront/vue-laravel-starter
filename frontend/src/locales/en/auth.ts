@@ -20,7 +20,6 @@ const auth = {
   register: {
     title: 'Create an account',
     description: 'Enter your details to get started.',
-    passwordHint: 'At least 8 characters.',
     submit: 'Create account',
     submitting: 'Creating account…',
     hasAccount: 'Already have an account?',

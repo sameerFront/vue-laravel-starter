@@ -7,6 +7,7 @@ import { useI18n } from 'vue-i18n'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useFormat } from '@/composables/useFormat'
+import { SIGNUPS_WINDOW_DAYS } from '@/config/limits'
 import { useLocaleStore } from '@/stores/locale'
 import { useThemeStore } from '@/stores/theme'
 import type { SignupsPerDay } from '@/types/dashboard'
@@ -51,13 +52,17 @@ const series = computed(() => [
 
 // A fresh chart per locale/theme: ApexCharts re-reads fonts, colours and axis side.
 const chartKey = computed(() => `${locale.value}-${theme.value}`)
+
+const description = computed(() =>
+  t('dashboard.charts.signups.description', { days: number(SIGNUPS_WINDOW_DAYS) }),
+)
 </script>
 
 <template>
   <Card data-test="signups-chart">
     <CardHeader>
       <CardTitle>{{ t('dashboard.charts.signups.title') }}</CardTitle>
-      <CardDescription>{{ t('dashboard.charts.signups.description') }}</CardDescription>
+      <CardDescription>{{ description }}</CardDescription>
     </CardHeader>
     <CardContent>
       <Skeleton v-if="loading" class="h-65 w-full" data-test="chart-skeleton" />
@@ -74,7 +79,7 @@ const chartKey = computed(() => `${locale.value}-${theme.value}`)
         <table class="sr-only">
           <caption>
             {{
-              t('dashboard.charts.signups.description')
+              description
             }}
           </caption>
           <thead>

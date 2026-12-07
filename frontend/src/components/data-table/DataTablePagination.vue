@@ -43,7 +43,7 @@ const { number } = useFormat()
 const perPageId = useId()
 
 const range = computed(() =>
-  t('users.dataTable.range', {
+  t('dataTable.range', {
     from: number(props.from ?? 0),
     to: number(props.to ?? 0),
     total: number(props.total),
@@ -51,7 +51,7 @@ const range = computed(() =>
 )
 
 const pageOf = computed(() =>
-  t('users.dataTable.pageOf', {
+  t('dataTable.pageOf', {
     page: number(props.page),
     pages: number(Math.max(1, props.lastPage)),
   }),
@@ -75,7 +75,7 @@ function onPerPage(value: unknown): void {
     <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
       <div class="flex items-center gap-2">
         <Label :for="perPageId" class="text-muted-foreground font-normal whitespace-nowrap">
-          {{ t('users.dataTable.rowsPerPage') }}
+          {{ t('dataTable.rowsPerPage') }}
         </Label>
         <Select :model-value="perPage" :disabled="disabled" @update:model-value="onPerPage">
           <SelectTrigger :id="perPageId" size="sm" class="min-w-16" data-test="per-page">
@@ -103,21 +103,21 @@ function onPerPage(value: unknown): void {
           :total="total"
           :items-per-page="perPage"
           :disabled="disabled"
-          :aria-label="t('users.dataTable.pagination')"
+          :aria-label="t('dataTable.pagination')"
           class="mx-0 w-auto"
           @update:page="emit('update:page', $event)"
         >
           <PaginationContent>
             <PaginationPrevious
               size="sm"
-              :aria-label="t('users.dataTable.previousPage')"
+              :aria-label="t('dataTable.previousPage')"
               data-test="prev"
             >
               <ChevronLeftIcon data-icon="inline-start" class="rtl:rotate-180" aria-hidden="true" />
-              <span class="hidden sm:inline">{{ t('users.dataTable.previous') }}</span>
+              <span class="hidden sm:inline">{{ t('dataTable.previous') }}</span>
             </PaginationPrevious>
-            <PaginationNext size="sm" :aria-label="t('users.dataTable.nextPage')" data-test="next">
-              <span class="hidden sm:inline">{{ t('users.dataTable.next') }}</span>
+            <PaginationNext size="sm" :aria-label="t('dataTable.nextPage')" data-test="next">
+              <span class="hidden sm:inline">{{ t('dataTable.next') }}</span>
               <ChevronRightIcon data-icon="inline-end" class="rtl:rotate-180" aria-hidden="true" />
             </PaginationNext>
           </PaginationContent>

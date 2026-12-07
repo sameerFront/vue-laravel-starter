@@ -102,7 +102,7 @@ function onCloseAutoFocus(event: Event): void {
             :disabled="processing"
             data-test="delete-user-cancel"
           >
-            {{ t('users.delete.cancel') }}
+            {{ t('common.cancel') }}
           </Button>
         </DialogClose>
         <Button

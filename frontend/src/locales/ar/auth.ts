@@ -21,7 +21,6 @@ const auth: MessageSchema['auth'] = {
   register: {
     title: 'إنشاء حساب',
     description: 'أدخل بياناتك للبدء.',
-    passwordHint: '8 أحرف على الأقل.',
     submit: 'إنشاء الحساب',
     submitting: 'جارٍ إنشاء الحساب…',
     hasAccount: 'لديك حساب بالفعل؟',

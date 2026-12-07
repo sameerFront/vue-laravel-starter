@@ -18,8 +18,8 @@ const dashboard: MessageSchema['dashboard'] = {
       title: 'فريق الإدارة',
       hint: 'مديرو النظام: {admins} · المشرفون: {managers}',
     },
-    signups30Days: {
-      title: 'التسجيلات (٣٠ يومًا)',
+    recentSignups: {
+      title: 'التسجيلات ({days} يومًا)',
       hint: 'المتوسط اليومي: {average}',
     },
   },
@@ -31,7 +31,7 @@ const dashboard: MessageSchema['dashboard'] = {
   charts: {
     signups: {
       title: 'التسجيلات',
-      description: 'الحسابات الجديدة يوميًا خلال آخر ٣٠ يومًا',
+      description: 'الحسابات الجديدة يوميًا خلال آخر {days} يومًا',
       series: 'التسجيلات',
       date: 'التاريخ',
       count: 'التسجيلات',

@@ -55,9 +55,7 @@ const users = {
     role: 'Role',
     password: 'Password',
     passwordConfirmation: 'Confirm password',
-    passwordHint: 'At least 8 characters.',
     keepPassword: 'Leave blank to keep the current password.',
-    cancel: 'Cancel',
     create: 'Create user',
     creating: 'Creating…',
     save: 'Save changes',
@@ -68,22 +66,9 @@ const users = {
   delete: {
     title: 'Delete user',
     description: 'Delete {name}? They will no longer be able to sign in.',
-    cancel: 'Cancel',
     confirm: 'Delete user',
     deleting: 'Deleting…',
     deleted: '{name} was deleted.',
-  },
-  // Generic data-table strings (DataTable / DataTablePagination). Move to a
-  // shared locale module when the table is extracted into the UI kit.
-  dataTable: {
-    pagination: 'Pagination',
-    previous: 'Previous',
-    next: 'Next',
-    previousPage: 'Go to previous page',
-    nextPage: 'Go to next page',
-    pageOf: 'Page {page} of {pages}',
-    range: '{from}–{to} of {total}',
-    rowsPerPage: 'Rows per page',
   },
 }
 

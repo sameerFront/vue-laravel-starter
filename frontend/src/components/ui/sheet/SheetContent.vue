@@ -16,6 +16,8 @@ interface SheetContentProps extends DialogContentProps {
   /** Logical side: `start`/`end` follow the document direction (LTR/RTL). */
   side?: SheetSide
   showCloseButton?: boolean
+  /** Accessible name of the close button; pass a translated string. */
+  closeLabel?: string
 }
 
 defineOptions({
@@ -25,10 +27,11 @@ defineOptions({
 const props = withDefaults(defineProps<SheetContentProps>(), {
   side: 'end',
   showCloseButton: true,
+  closeLabel: 'Close',
 })
 const emits = defineEmits<DialogContentEmits>()
 
-const delegatedProps = reactiveOmit(props, 'class', 'side', 'showCloseButton')
+const delegatedProps = reactiveOmit(props, 'class', 'side', 'showCloseButton', 'closeLabel')
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 </script>
@@ -46,8 +49,8 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
       <DialogClose v-if="showCloseButton" data-slot="sheet-close" as-child>
         <Button variant="ghost" class="absolute top-3 end-3" size="icon-sm">
-          <XIcon />
-          <span class="sr-only">Close</span>
+          <XIcon aria-hidden="true" />
+          <span class="sr-only">{{ closeLabel }}</span>
         </Button>
       </DialogClose>
     </DialogContent>

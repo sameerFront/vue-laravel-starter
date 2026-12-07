@@ -28,10 +28,10 @@ import {
 } from '@/components/ui/dialog'
 import { useForm } from '@/composables/useForm'
 import { useFormat } from '@/composables/useFormat'
+import { initials } from '@/lib/initials'
 import { useAuthStore } from '@/stores/auth'
 
 import { AVATAR_ACCEPT, AVATAR_MAX_KILOBYTES, checkAvatarFile } from './avatarRules'
-import { initialsOf } from './initials'
 
 const { t } = useI18n()
 const auth = useAuthStore()
@@ -48,7 +48,7 @@ const previewUrl = ref<string | null>(null)
 const pendingAction = ref<'upload' | 'remove' | null>(null)
 const confirmOpen = ref(false)
 
-const initials = computed(() => initialsOf(auth.user?.name))
+const userInitials = computed(() => initials(auth.user?.name))
 const avatarUrl = computed(() => auth.user?.avatar_url ?? null)
 const maxSize = computed(() =>
   format.number(AVATAR_MAX_KILOBYTES / 1024, { style: 'unit', unit: 'megabyte' }),
@@ -146,7 +146,7 @@ onBeforeUnmount(() => setPreview(null))
         <Avatar v-else class="size-28 text-3xl" data-test="avatar-current">
           <AvatarImage v-if="avatarUrl" :src="avatarUrl" :alt="t('profile.avatar.current')" />
           <AvatarFallback data-test="avatar-initials">
-            <template v-if="initials">{{ initials }}</template>
+            <template v-if="userInitials">{{ userInitials }}</template>
             <UserIcon v-else class="size-10" aria-hidden="true" />
           </AvatarFallback>
         </Avatar>
@@ -211,7 +211,7 @@ onBeforeUnmount(() => setPreview(null))
           @click="cancelPreview"
         >
           <XIcon aria-hidden="true" data-icon="inline-start" />
-          {{ t('profile.avatar.cancel') }}
+          {{ t('common.cancel') }}
         </Button>
       </div>
 
@@ -259,7 +259,7 @@ onBeforeUnmount(() => setPreview(null))
             <DialogFooter>
               <DialogClose as-child>
                 <Button type="button" variant="outline" data-test="avatar-remove-cancel">
-                  {{ t('profile.avatar.cancel') }}
+                  {{ t('common.cancel') }}
                 </Button>
               </DialogClose>
               <Button

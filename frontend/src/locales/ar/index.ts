@@ -2,6 +2,7 @@ import type { MessageSchema } from '../en'
 import activity from './activity'
 import auth from './auth'
 import dashboard from './dashboard'
+import dataTable from './dataTable'
 import password from './password'
 import profile from './profile'
 import users from './users'
@@ -15,11 +16,14 @@ const ar: MessageSchema = {
   users,
   activity,
   profile,
+  dataTable,
   form: {
     unexpectedError: 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
     networkError: 'تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.',
     showPassword: 'إظهار كلمة المرور',
     hidePassword: 'إخفاء كلمة المرور',
+    // «أحرف» suits 3–10; switch to «حرفًا» if the minimum ever goes above 10.
+    passwordHint: '{min} أحرف على الأقل.',
   },
   app: {
     name: 'قالب Vue + Laravel',
@@ -35,7 +39,7 @@ const ar: MessageSchema = {
     },
   },
   locale: {
-    label: 'اللغة',
+    label: 'تغيير اللغة إلى',
     switchTo: 'English',
   },
   roles: {
@@ -44,6 +48,7 @@ const ar: MessageSchema = {
     user: 'مستخدم',
   },
   common: {
+    cancel: 'إلغاء',
     retry: 'إعادة المحاولة',
     loading: 'جارٍ التحميل…',
     loadError: 'تعذّر تحميل هذه البيانات.',

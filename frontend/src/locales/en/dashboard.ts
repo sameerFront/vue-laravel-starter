@@ -17,8 +17,9 @@ const dashboard = {
       title: 'Staff',
       hint: 'Admins: {admins} · Managers: {managers}',
     },
-    signups30Days: {
-      title: 'Signups (30 days)',
+    // {days} is the locale-formatted length of the signups window.
+    recentSignups: {
+      title: 'Signups ({days} days)',
       hint: 'Daily average: {average}',
     },
   },
@@ -31,7 +32,7 @@ const dashboard = {
   charts: {
     signups: {
       title: 'Signups',
-      description: 'New accounts per day over the last 30 days',
+      description: 'New accounts per day over the last {days} days',
       series: 'Signups',
       date: 'Date',
       count: 'Signups',

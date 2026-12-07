@@ -8,6 +8,7 @@
 import activity from './activity'
 import auth from './auth'
 import dashboard from './dashboard'
+import dataTable from './dataTable'
 import password from './password'
 import profile from './profile'
 import users from './users'
@@ -21,12 +22,15 @@ const en = {
   users,
   activity,
   profile,
+  dataTable,
   form: {
     // Shown when a request fails for a reason other than validation.
     unexpectedError: 'Something went wrong. Please try again.',
     networkError: "Can't reach the server. Check your connection and try again.",
     showPassword: 'Show password',
     hidePassword: 'Hide password',
+    // Under new-password fields; {min} is the locale-formatted minimum length.
+    passwordHint: 'At least {min} characters.',
   },
   app: {
     name: 'Vue + Laravel Starter',
@@ -43,7 +47,8 @@ const en = {
     },
   },
   locale: {
-    label: 'Language',
+    // Screen-reader prefix of the switcher, read before the other language's name.
+    label: 'Switch language to',
     // Name of the *other* language, shown on the switcher button.
     switchTo: 'العربية',
   },
@@ -53,6 +58,7 @@ const en = {
     user: 'User',
   },
   common: {
+    cancel: 'Cancel',
     retry: 'Try again',
     loading: 'Loading…',
     loadError: "Couldn't load this data.",

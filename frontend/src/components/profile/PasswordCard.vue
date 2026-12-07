@@ -16,9 +16,12 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { useForm } from '@/composables/useForm'
+import { useFormat } from '@/composables/useFormat'
+import { PASSWORD_MIN_LENGTH } from '@/config/limits'
 import type { UpdatePasswordPayload } from '@/types/user'
 
 const { t } = useI18n()
+const { number } = useFormat()
 
 const { values, errors, generalError, processing, submit, clearError, reset } = useForm({
   current_password: '',
@@ -88,7 +91,7 @@ async function onSubmit(): Promise<void> {
           id="new-password"
           v-slot="field"
           :label="t('profile.password.new')"
-          :description="t('profile.password.hint')"
+          :description="t('form.passwordHint', { min: number(PASSWORD_MIN_LENGTH) })"
           :error="errors.password"
         >
           <PasswordInput

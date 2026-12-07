@@ -54,9 +54,7 @@ const users: MessageSchema['users'] = {
     role: 'الدور',
     password: 'كلمة المرور',
     passwordConfirmation: 'تأكيد كلمة المرور',
-    passwordHint: '8 أحرف على الأقل.',
     keepPassword: 'اتركها فارغة للإبقاء على كلمة المرور الحالية.',
-    cancel: 'إلغاء',
     create: 'إنشاء المستخدم',
     creating: 'جارٍ الإنشاء…',
     save: 'حفظ التغييرات',
@@ -67,20 +65,9 @@ const users: MessageSchema['users'] = {
   delete: {
     title: 'حذف المستخدم',
     description: 'هل تريد حذف {name}؟ لن يتمكن بعد ذلك من تسجيل الدخول.',
-    cancel: 'إلغاء',
     confirm: 'حذف المستخدم',
     deleting: 'جارٍ الحذف…',
     deleted: 'تم حذف {name}.',
-  },
-  dataTable: {
-    pagination: 'التنقل بين الصفحات',
-    previous: 'السابق',
-    next: 'التالي',
-    previousPage: 'الانتقال إلى الصفحة السابقة',
-    nextPage: 'الانتقال إلى الصفحة التالية',
-    pageOf: 'الصفحة {page} من {pages}',
-    range: '{from}–{to} من {total}',
-    rowsPerPage: 'عدد الصفوف في الصفحة',
   },
 }
 

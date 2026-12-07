@@ -25,6 +25,14 @@ export default defineConfig(({ mode }) => {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
+    build: {
+      // ApexCharts is one ~670 kB (≈195 kB gzip) module that can't be split
+      // further. It's already its own chunk, loaded only when the dashboard
+      // renders a chart (components/dashboard/LazyApexChart.ts), so it never
+      // blocks first paint. 700 kB clears it while still flagging any other
+      // chunk that grows past it (the main entry is ~310 kB today).
+      chunkSizeWarningLimit: 700,
+    },
     server: {
       host: '0.0.0.0',
       port: 5173,

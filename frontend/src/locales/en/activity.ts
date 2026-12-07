@@ -63,11 +63,6 @@ const activity = {
   },
   pagination: {
     label: 'Activity pages',
-    previous: 'Previous',
-    next: 'Next',
-    previousPage: 'Previous page',
-    nextPage: 'Next page',
-    status: 'Page {page} of {total}',
   },
 }
 

@@ -243,8 +243,8 @@ describe('ActivityPage', () => {
     expect(wrapper.get('[data-test="page-status"]').text()).toBe('Page 1 of 3')
     const previous = wrapper.get('[data-test="page-previous"]')
     expect(previous.attributes('disabled')).toBeDefined()
-    expect(previous.attributes('aria-label')).toBe('Previous page')
-    expect(wrapper.get('[data-test="page-next"]').attributes('aria-label')).toBe('Next page')
+    expect(previous.attributes('aria-label')).toBe('Go to previous page')
+    expect(wrapper.get('[data-test="page-next"]').attributes('aria-label')).toBe('Go to next page')
 
     await wrapper.get('[data-test="page-next"]').trigger('click')
     await flushPromises()

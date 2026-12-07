@@ -59,11 +59,6 @@ const activity: MessageSchema['activity'] = {
   },
   pagination: {
     label: 'صفحات النشاط',
-    previous: 'السابق',
-    next: 'التالي',
-    previousPage: 'الصفحة السابقة',
-    nextPage: 'الصفحة التالية',
-    status: 'الصفحة {page} من {total}',
   },
 }
 
