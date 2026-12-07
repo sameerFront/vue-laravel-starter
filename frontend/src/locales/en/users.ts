@@ -37,6 +37,42 @@ const users = {
     title: 'No users match your filters',
     description: 'Try a different search term or reset the filters.',
   },
+  actions: {
+    column: 'Actions',
+    // Accessible label of the icon-only row menu button.
+    menu: 'Actions for {name}',
+    add: 'Add user',
+    edit: 'Edit',
+    delete: 'Delete',
+  },
+  form: {
+    createTitle: 'Add user',
+    createDescription: "Create an account for someone. They won't need to verify their email.",
+    editTitle: 'Edit user',
+    editDescription: 'Update the details and role of {name}.',
+    name: 'Full name',
+    email: 'Email',
+    role: 'Role',
+    password: 'Password',
+    passwordConfirmation: 'Confirm password',
+    passwordHint: 'At least 8 characters.',
+    keepPassword: 'Leave blank to keep the current password.',
+    cancel: 'Cancel',
+    create: 'Create user',
+    creating: 'Creating…',
+    save: 'Save changes',
+    saving: 'Saving…',
+    created: '{name} was added.',
+    updated: 'Changes to {name} were saved.',
+  },
+  delete: {
+    title: 'Delete user',
+    description: 'Delete {name}? They will no longer be able to sign in.',
+    cancel: 'Cancel',
+    confirm: 'Delete user',
+    deleting: 'Deleting…',
+    deleted: '{name} was deleted.',
+  },
   // Generic data-table strings (DataTable / DataTablePagination). Move to a
   // shared locale module when the table is extracted into the UI kit.
   dataTable: {
