@@ -17,7 +17,7 @@ it('registers a user, logs them in and returns the user resource', function () u
 
     $this->fromSpa()->postJson('/api/register', $payload())
         ->assertCreated()
-        ->assertExactJsonStructure(['data' => ['id', 'name', 'email', 'email_verified_at', 'created_at']])
+        ->assertExactJsonStructure(['data' => ['id', 'name', 'email', 'email_verified_at', 'created_at', 'roles', 'permissions']])
         ->assertJsonPath('data.email', 'sara@example.com');
 
     $user = User::where('email', 'sara@example.com')->firstOrFail();

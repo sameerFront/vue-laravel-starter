@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -11,15 +12,25 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database.
+     * Demo accounts (password: "password"), one per role.
      */
+    public const DEMO_USERS = [
+        ['name' => 'Admin User', 'email' => 'admin@example.com', 'role' => Role::Admin],
+        ['name' => 'Manager User', 'email' => 'manager@example.com', 'role' => Role::Manager],
+        ['name' => 'Regular User', 'email' => 'user@example.com', 'role' => Role::User],
+    ];
+
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call(RolesAndPermissionsSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach (self::DEMO_USERS as $demo) {
+            $user = User::firstOrCreate(
+                ['email' => $demo['email']],
+                ['name' => $demo['name'], 'password' => 'password', 'email_verified_at' => now()],
+            );
+
+            $user->syncRoles($demo['role']->value);
+        }
     }
 }

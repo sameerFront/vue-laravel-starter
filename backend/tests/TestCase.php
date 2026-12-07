@@ -2,6 +2,7 @@
 
 namespace Tests;
 
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
 
 abstract class TestCase extends BaseTestCase
@@ -10,6 +11,13 @@ abstract class TestCase extends BaseTestCase
      * Origin used for requests that should behave like the SPA (Sanctum stateful).
      */
     protected const SPA_ORIGIN = 'http://localhost';
+
+    /**
+     * Seed roles and permissions whenever a test refreshes the database.
+     */
+    protected bool $seed = true;
+
+    protected string $seeder = RolesAndPermissionsSeeder::class;
 
     protected function setUp(): void
     {

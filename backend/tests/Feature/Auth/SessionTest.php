@@ -13,7 +13,7 @@ it('returns 401 for guests asking for the current user', function () {
 });
 
 it('returns the current user resource', function () {
-    $user = User::factory()->create();
+    $user = User::factory()->regular()->create();
 
     $this->actingAs($user, 'web')
         ->fromSpa()
@@ -25,6 +25,8 @@ it('returns the current user resource', function () {
             'email' => $user->email,
             'email_verified_at' => $user->email_verified_at?->toIso8601String(),
             'created_at' => $user->created_at?->toIso8601String(),
+            'roles' => ['user'],
+            'permissions' => ['dashboard.view'],
         ]]);
 });
 
