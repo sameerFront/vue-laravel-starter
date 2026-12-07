@@ -215,6 +215,7 @@ describe('UsersPage', () => {
     const { wrapper } = await mountPage('/users', () => ({ status: 200, data: paginated([]) }))
 
     expect(wrapper.find('[data-test="empty"]').text()).toContain('No users yet')
+    expect(wrapper.get('[data-test="users-count"]').text()).toBe('No users yet')
     expect(wrapper.find('[data-test="filtered-empty"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="pagination"]').exists()).toBe(false)
   })
@@ -229,6 +230,8 @@ describe('UsersPage', () => {
       'No users match your filters',
     )
     expect(wrapper.find('[data-test="empty"]').exists()).toBe(false)
+    // The header counts matches, not users, so it doesn't claim the list is empty.
+    expect(wrapper.get('[data-test="users-count"]').text()).toBe('No matches')
 
     await wrapper.get('[data-test="empty-reset"]').trigger('click')
     await flushPromises()
@@ -283,5 +286,16 @@ describe('UsersPage', () => {
     ])
     expect(rows[1]?.find('[data-test="status-unverified"]').text()).toBe('غير موثّق')
     expect(wrapper.get('[data-test="users-count"]').text()).toBe('عدد المستخدمين: ٤٠')
+  })
+
+  it('counts matches in Arabic while a filter is active', async () => {
+    await useLocaleStore().setLocale('ar')
+    await vi.waitFor(() => expect(document.documentElement.dir).toBe('rtl'))
+
+    const { wrapper } = await mountPage('/users?search=sara')
+    expect(wrapper.get('[data-test="users-count"]').text()).toBe('عدد النتائج: ٤٠')
+
+    const empty = await mountPage('/users?search=zzz', () => ({ status: 200, data: paginated([]) }))
+    expect(empty.wrapper.get('[data-test="users-count"]').text()).toBe('لا توجد نتائج')
   })
 })

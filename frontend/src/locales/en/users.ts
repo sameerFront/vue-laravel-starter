@@ -3,6 +3,8 @@ const users = {
   title: 'Users',
   // Plural: zero | one | many. `count` is the locale-formatted number.
   count: 'No users yet | {count} user | {count} users',
+  // Shown instead of `count` while a search or filter is active.
+  matchCount: 'No matches | {count} match | {count} matches',
   caption: 'List of users',
   columns: {
     user: 'User',
