@@ -12,6 +12,11 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class UserResource extends JsonResource
 {
     /**
+     * Relations read by toArray(); eager-load them to avoid N+1 queries in collections.
+     */
+    public const RELATIONS = ['roles.permissions', 'permissions'];
+
+    /**
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array
