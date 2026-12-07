@@ -17,6 +17,16 @@ const auth = {
     registerLink: 'Create one',
     welcome: 'Welcome back, {name}!',
   },
+  register: {
+    title: 'Create an account',
+    description: 'Enter your details to get started.',
+    passwordHint: 'At least 8 characters.',
+    submit: 'Create account',
+    submitting: 'Creating account…',
+    hasAccount: 'Already have an account?',
+    loginLink: 'Sign in',
+    success: 'Account created. Check your inbox to verify your email.',
+  },
 }
 
 export default auth

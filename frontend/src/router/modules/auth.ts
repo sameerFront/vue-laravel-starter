@@ -8,4 +8,10 @@ export const authRoutes: RouteRecordRaw[] = [
     component: () => import('@/pages/auth/LoginPage.vue'),
     meta: { guestOnly: true },
   },
+  {
+    path: '/register',
+    name: 'register',
+    component: () => import('@/pages/auth/RegisterPage.vue'),
+    meta: { guestOnly: true },
+  },
 ]

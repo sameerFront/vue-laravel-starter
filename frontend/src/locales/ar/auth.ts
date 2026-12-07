@@ -18,6 +18,16 @@ const auth: MessageSchema['auth'] = {
     registerLink: 'أنشئ حسابًا',
     welcome: 'أهلًا بعودتك يا {name}!',
   },
+  register: {
+    title: 'إنشاء حساب',
+    description: 'أدخل بياناتك للبدء.',
+    passwordHint: '8 أحرف على الأقل.',
+    submit: 'إنشاء الحساب',
+    submitting: 'جارٍ إنشاء الحساب…',
+    hasAccount: 'لديك حساب بالفعل؟',
+    loginLink: 'تسجيل الدخول',
+    success: 'تم إنشاء الحساب. تحقّق من بريدك الوارد لتأكيد بريدك الإلكتروني.',
+  },
 }
 
 export default auth
