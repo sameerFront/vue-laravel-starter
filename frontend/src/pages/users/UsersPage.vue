@@ -212,7 +212,13 @@ const showPagination = computed(() => !error.value && (meta.value?.total ?? 0) >
         </h2>
         <p class="text-muted-foreground min-h-5 text-sm" data-test="users-count">
           <template v-if="total !== null">
-            {{ t('users.count', { count: number(total) }, total) }}
+            {{
+              t(
+                hasActiveFilters ? 'users.matchCount' : 'users.count',
+                { count: number(total) },
+                total,
+              )
+            }}
           </template>
         </p>
       </div>

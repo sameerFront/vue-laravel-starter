@@ -3,6 +3,7 @@ import type { MessageSchema } from '../en'
 const users: MessageSchema['users'] = {
   title: 'المستخدمون',
   count: 'لا يوجد مستخدمون بعد | مستخدم واحد | عدد المستخدمين: {count}',
+  matchCount: 'لا توجد نتائج | نتيجة واحدة | عدد النتائج: {count}',
   caption: 'قائمة المستخدمين',
   columns: {
     user: 'المستخدم',
