@@ -5,9 +5,12 @@
  * Shared strings live here; each feature keeps its own module (./auth.ts ...)
  * so features developed in parallel don't edit the same file.
  */
+import activity from './activity'
 import auth from './auth'
 import dashboard from './dashboard'
 import password from './password'
+import profile from './profile'
+import users from './users'
 import verification from './verification'
 
 const en = {
@@ -15,6 +18,9 @@ const en = {
   password,
   verification,
   dashboard,
+  users,
+  activity,
+  profile,
   form: {
     // Shown when a request fails for a reason other than validation.
     unexpectedError: 'Something went wrong. Please try again.',
