@@ -47,7 +47,8 @@ const en = {
     },
   },
   locale: {
-    label: 'Language',
+    // Screen-reader prefix of the switcher, read before the other language's name.
+    label: 'Switch language to',
     // Name of the *other* language, shown on the switcher button.
     switchTo: 'العربية',
   },

@@ -39,7 +39,7 @@ const ar: MessageSchema = {
     },
   },
   locale: {
-    label: 'اللغة',
+    label: 'تغيير اللغة إلى',
     switchTo: 'English',
   },
   roles: {
