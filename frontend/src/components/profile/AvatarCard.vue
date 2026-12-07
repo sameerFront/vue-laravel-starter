@@ -211,7 +211,7 @@ onBeforeUnmount(() => setPreview(null))
           @click="cancelPreview"
         >
           <XIcon aria-hidden="true" data-icon="inline-start" />
-          {{ t('profile.avatar.cancel') }}
+          {{ t('common.cancel') }}
         </Button>
       </div>
 
@@ -259,7 +259,7 @@ onBeforeUnmount(() => setPreview(null))
             <DialogFooter>
               <DialogClose as-child>
                 <Button type="button" variant="outline" data-test="avatar-remove-cancel">
-                  {{ t('profile.avatar.cancel') }}
+                  {{ t('common.cancel') }}
                 </Button>
               </DialogClose>
               <Button

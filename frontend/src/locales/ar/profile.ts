@@ -25,7 +25,6 @@ const profile: MessageSchema['profile'] = {
     change: 'تغيير الصورة',
     upload: 'رفع',
     uploading: 'جارٍ الرفع…',
-    cancel: 'إلغاء',
     remove: 'إزالة',
     removing: 'جارٍ الإزالة…',
     uploaded: 'تم تحديث صورتك الشخصية.',

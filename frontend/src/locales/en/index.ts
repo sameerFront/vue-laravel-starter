@@ -57,6 +57,7 @@ const en = {
     user: 'User',
   },
   common: {
+    cancel: 'Cancel',
     retry: 'Try again',
     loading: 'Loading…',
     loadError: "Couldn't load this data.",

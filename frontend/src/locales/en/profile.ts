@@ -26,7 +26,6 @@ const profile = {
     change: 'Change image',
     upload: 'Upload',
     uploading: 'Uploading…',
-    cancel: 'Cancel',
     remove: 'Remove',
     removing: 'Removing…',
     uploaded: 'Your profile picture has been updated.',

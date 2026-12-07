@@ -55,7 +55,6 @@ const users: MessageSchema['users'] = {
     password: 'كلمة المرور',
     passwordConfirmation: 'تأكيد كلمة المرور',
     keepPassword: 'اتركها فارغة للإبقاء على كلمة المرور الحالية.',
-    cancel: 'إلغاء',
     create: 'إنشاء المستخدم',
     creating: 'جارٍ الإنشاء…',
     save: 'حفظ التغييرات',
@@ -66,7 +65,6 @@ const users: MessageSchema['users'] = {
   delete: {
     title: 'حذف المستخدم',
     description: 'هل تريد حذف {name}؟ لن يتمكن بعد ذلك من تسجيل الدخول.',
-    cancel: 'إلغاء',
     confirm: 'حذف المستخدم',
     deleting: 'جارٍ الحذف…',
     deleted: 'تم حذف {name}.',

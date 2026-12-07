@@ -48,6 +48,7 @@ const ar: MessageSchema = {
     user: 'مستخدم',
   },
   common: {
+    cancel: 'إلغاء',
     retry: 'إعادة المحاولة',
     loading: 'جارٍ التحميل…',
     loadError: 'تعذّر تحميل هذه البيانات.',

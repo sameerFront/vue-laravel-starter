@@ -310,7 +310,7 @@ const ids = {
               :disabled="processing"
               data-test="user-form-cancel"
             >
-              {{ t('users.form.cancel') }}
+              {{ t('common.cancel') }}
             </Button>
           </DialogClose>
           <Button type="submit" :disabled="processing" data-test="user-form-submit">
