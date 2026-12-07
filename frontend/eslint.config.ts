@@ -27,6 +27,13 @@ export default defineConfigWithVueTs(
   },
 
   {
+    // shadcn-vue primitives keep their upstream single-word names (Button, Card ...).
+    name: 'app/shadcn-ui',
+    files: ['src/components/ui/**/*.vue'],
+    rules: { 'vue/multi-word-component-names': 'off' },
+  },
+
+  {
     name: 'app/api-entry-point',
     files: ['src/**/*.{ts,vue}'],
     ignores: ['src/api/**'],

@@ -10,5 +10,11 @@
     {
       "path": "./tsconfig.vitest.json"
     }
-  ]
+  ],
+  "compilerOptions": {
+    // Read by tooling (shadcn-vue CLI); the referenced projects define their own paths.
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
 }

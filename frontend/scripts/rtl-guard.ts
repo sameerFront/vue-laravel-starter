@@ -19,8 +19,12 @@ const SPACING = String.raw`(?:scroll-)?(?:ml|mr|pl|pr|left|right)-${VALUE}`
 const BORDERS = String.raw`(?:border|rounded)-(?:l|r|tl|tr|bl|br)(?:-[\w.\[\]/%()-]+)?`
 const EXACT = String.raw`(?:text|float|clear)-(?:left|right)`
 
+// A variant is a plain name (`md`, `group-hover`, `@lg`) or contains an arbitrary
+// bracket part (`data-[side=left]`, `[&>svg]`), each followed by `:`.
+const VARIANT = String.raw`(?:[\w\-&@/.]|\[[^\]\s]*\])+:`
+
 const PATTERN = new RegExp(
-  String.raw`(?<=^|[\s"'\`{(,])((?:[\w\-\[\]&@/.]+:)*)!?-?(${SPACING}|${BORDERS}|${EXACT})(?=$|[\s"'\`},)!])`,
+  String.raw`(?<=^|[\s"'\`{(,])((?:${VARIANT})*)!?-?(${SPACING}|${BORDERS}|${EXACT})(?=$|[\s"'\`},)!])`,
   'g',
 )
 
