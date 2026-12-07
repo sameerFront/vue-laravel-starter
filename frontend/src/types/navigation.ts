@@ -1,6 +1,7 @@
 import type { Component } from 'vue'
 
 import type { MessageSchema } from '@/locales/en'
+import type { PermissionName } from '@/types/permissions'
 
 /** A translation key under `nav.*`, e.g. `nav.dashboard`. */
 export type NavLabelKey = `nav.${Exclude<keyof MessageSchema['nav'], 'label'>}`
@@ -11,8 +12,8 @@ export interface NavItem {
   labelKey: NavLabelKey
   to: string
   icon: Component
-  /** Permission required to see the item; filtering happens where items are built. */
-  permission?: string
+  /** Permission required to see the item (see useNavigation). */
+  permission?: PermissionName
 }
 
 export interface LayoutUser {

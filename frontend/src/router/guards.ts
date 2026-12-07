@@ -13,6 +13,8 @@ declare module 'vue-router' {
     requiresVerified?: boolean
     /** Logged-in users need this permission, else /403. */
     permission?: PermissionName
+    /** Translation key of the page title (header and document title). */
+    titleKey?: string
   }
 }
 
