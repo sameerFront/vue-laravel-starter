@@ -29,6 +29,17 @@ const ar: MessageSchema = {
       down: 'متوقف',
     },
   },
+  errors: {
+    forbidden: {
+      title: 'غير مسموح بالوصول',
+      description: 'ليست لديك صلاحية لعرض هذه الصفحة.',
+    },
+    notFound: {
+      title: 'الصفحة غير موجودة',
+      description: 'الصفحة التي تبحث عنها غير موجودة أو تم نقلها.',
+    },
+    backHome: 'العودة إلى الرئيسية',
+  },
 }
 
 export default ar
