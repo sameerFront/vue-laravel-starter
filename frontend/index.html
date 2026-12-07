@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Vue + Laravel Starter</title>
     <script>
-      // Apply the theme before first paint to avoid a light flash (mirrors src/stores/theme.ts).
+      // Apply theme and language direction before first paint to avoid a flash
+      // (mirrors src/stores/theme.ts and detectInitialLocale in src/stores/locale.ts).
       ;(function () {
         try {
           var mode = localStorage.getItem('theme')
@@ -15,6 +16,21 @@
             (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
           document.documentElement.classList.toggle('dark', dark)
           document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+
+          var locale = localStorage.getItem('locale')
+          if (locale !== 'en' && locale !== 'ar') {
+            locale = 'en'
+            var langs = navigator.languages || []
+            for (var i = 0; i < langs.length; i++) {
+              var base = langs[i].toLowerCase().split('-')[0]
+              if (base === 'en' || base === 'ar') {
+                locale = base
+                break
+              }
+            }
+          }
+          document.documentElement.lang = locale
+          document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
         } catch (e) {}
       })()
     </script>
