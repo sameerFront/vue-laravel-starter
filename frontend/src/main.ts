@@ -10,6 +10,7 @@ import { createApp } from 'vue'
 import { configureApi } from './api'
 import App from './App.vue'
 import { setupAuth } from './plugins/auth'
+import { setupDocumentTitle } from './plugins/documentTitle'
 import { i18n } from './plugins/i18n'
 import router from './router'
 import { initLocale } from './stores/locale'
@@ -24,6 +25,7 @@ initTheme()
 // The API answers in the active locale (Laravel's SetLocale middleware).
 configureApi({ getLocale: () => i18n.global.locale.value })
 setupAuth(router)
+setupDocumentTitle(router)
 
 app.use(router)
 
