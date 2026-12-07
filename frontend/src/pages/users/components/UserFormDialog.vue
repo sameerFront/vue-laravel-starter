@@ -26,6 +26,8 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useForm } from '@/composables/useForm'
+import { useFormat } from '@/composables/useFormat'
+import { PASSWORD_MIN_LENGTH } from '@/config/limits'
 import { useAuthStore } from '@/stores/auth'
 import { Role, type RoleName } from '@/types/permissions'
 import type { UpdateUserPayload, User } from '@/types/user'
@@ -47,6 +49,8 @@ const open = defineModel<boolean>('open', { required: true })
 const emit = defineEmits<{ saved: [user: User] }>()
 
 const { t } = useI18n()
+const { number } = useFormat()
+const passwordHint = computed(() => t('form.passwordHint', { min: number(PASSWORD_MIN_LENGTH) }))
 const auth = useAuthStore()
 const uid = useId()
 
@@ -263,7 +267,7 @@ const ids = {
           :id="ids.password"
           v-slot="field"
           :label="t('users.form.password')"
-          :description="editing ? t('users.form.keepPassword') : t('users.form.passwordHint')"
+          :description="editing ? t('users.form.keepPassword') : passwordHint"
           :error="errors.password"
         >
           <PasswordInput

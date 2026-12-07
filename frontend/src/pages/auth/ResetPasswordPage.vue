@@ -12,9 +12,12 @@ import PasswordInput from '@/components/forms/PasswordInput.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useForm } from '@/composables/useForm'
+import { useFormat } from '@/composables/useFormat'
+import { PASSWORD_MIN_LENGTH } from '@/config/limits'
 import AuthLayout from '@/layouts/AuthLayout.vue'
 
 const { t } = useI18n()
+const { number } = useFormat()
 const route = useRoute()
 const router = useRouter()
 
@@ -113,6 +116,7 @@ async function onSubmit(): Promise<void> {
         id="password"
         v-slot="field"
         :label="t('password.reset.password')"
+        :description="t('form.passwordHint', { min: number(PASSWORD_MIN_LENGTH) })"
         :error="form.errors.password"
       >
         <PasswordInput

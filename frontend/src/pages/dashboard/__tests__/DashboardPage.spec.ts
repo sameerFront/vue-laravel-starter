@@ -88,6 +88,21 @@ describe('DashboardPage', () => {
     expect(wrapper.get('[data-test="welcome"]').text()).toBe('مرحبًا بعودتك يا سارة')
   })
 
+  it('formats the signups window in Arabic-Indic digits', async () => {
+    serve(() => ({ status: 200, data: { data: makeStats() } }))
+    await useLocaleStore().setLocale('ar')
+
+    const wrapper = mount(DashboardPage)
+    await flushPromises()
+
+    expect(wrapper.get('[data-test="stat-signups"] [data-test="stat-title"]').text()).toBe(
+      'التسجيلات (٣٠ يومًا)',
+    )
+    expect(wrapper.get('[data-test="signups-chart"]').text()).toContain(
+      'الحسابات الجديدة يوميًا خلال آخر ٣٠ يومًا',
+    )
+  })
+
   it('shows skeletons while the stats are pending', async () => {
     hang()
 
@@ -117,6 +132,9 @@ describe('DashboardPage', () => {
     expect(wrapper.get('[data-test="stat-staff"] [data-test="stat-value"]').text()).toBe('7')
     expect(wrapper.get('[data-test="stat-staff"] [data-test="stat-hint"]').text()).toBe(
       'Admins: 2 · Managers: 5',
+    )
+    expect(wrapper.get('[data-test="stat-signups"] [data-test="stat-title"]').text()).toBe(
+      'Signups (30 days)',
     )
     // 10 × (0 + 1 + 2) = 30 signups over 30 days.
     expect(wrapper.get('[data-test="stat-signups"] [data-test="stat-value"]').text()).toBe('30')

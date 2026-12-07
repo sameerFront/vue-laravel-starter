@@ -54,7 +54,6 @@ const users: MessageSchema['users'] = {
     role: 'الدور',
     password: 'كلمة المرور',
     passwordConfirmation: 'تأكيد كلمة المرور',
-    passwordHint: '8 أحرف على الأقل.',
     keepPassword: 'اتركها فارغة للإبقاء على كلمة المرور الحالية.',
     cancel: 'إلغاء',
     create: 'إنشاء المستخدم',

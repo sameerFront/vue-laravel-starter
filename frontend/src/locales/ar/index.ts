@@ -22,6 +22,8 @@ const ar: MessageSchema = {
     networkError: 'تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.',
     showPassword: 'إظهار كلمة المرور',
     hidePassword: 'إخفاء كلمة المرور',
+    // «أحرف» suits 3–10; switch to «حرفًا» if the minimum ever goes above 10.
+    passwordHint: '{min} أحرف على الأقل.',
   },
   app: {
     name: 'قالب Vue + Laravel',

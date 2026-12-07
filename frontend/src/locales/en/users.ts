@@ -55,7 +55,6 @@ const users = {
     role: 'Role',
     password: 'Password',
     passwordConfirmation: 'Confirm password',
-    passwordHint: 'At least 8 characters.',
     keepPassword: 'Leave blank to keep the current password.',
     cancel: 'Cancel',
     create: 'Create user',

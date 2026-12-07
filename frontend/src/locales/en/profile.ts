@@ -43,7 +43,6 @@ const profile = {
     description: "Use a strong password you don't use anywhere else.",
     current: 'Current password',
     new: 'New password',
-    hint: 'At least 8 characters.',
     confirmation: 'Confirm new password',
     save: 'Update password',
     saving: 'Updating…',

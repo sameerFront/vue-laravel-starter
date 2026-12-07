@@ -17,6 +17,7 @@ import StatCard from '@/components/dashboard/StatCard.vue'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { useFormat } from '@/composables/useFormat'
+import { SIGNUPS_WINDOW_DAYS } from '@/config/limits'
 import { useAuthStore } from '@/stores/auth'
 
 import { useDashboardStats } from './useDashboardStats'
@@ -30,13 +31,13 @@ const staff = computed(() =>
   stats.value ? stats.value.users_by_role.admin + stats.value.users_by_role.manager : null,
 )
 
-const signups30Days = computed(() =>
+const recentSignups = computed(() =>
   stats.value ? stats.value.signups_per_day.reduce((sum, day) => sum + day.count, 0) : null,
 )
 
 const dailyAverage = computed(() => {
   const days = stats.value?.signups_per_day.length ?? 0
-  return days && signups30Days.value !== null ? signups30Days.value / days : 0
+  return days && recentSignups.value !== null ? recentSignups.value / days : 0
 })
 </script>
 
@@ -122,10 +123,10 @@ const dailyAverage = computed(() => {
         </StatCard>
 
         <StatCard
-          :title="t('dashboard.stats.signups30Days.title')"
-          :value="signups30Days"
+          :title="t('dashboard.stats.recentSignups.title', { days: number(SIGNUPS_WINDOW_DAYS) })"
+          :value="recentSignups"
           :hint="
-            t('dashboard.stats.signups30Days.hint', {
+            t('dashboard.stats.recentSignups.hint', {
               average: number(dailyAverage, { maximumFractionDigits: 1 }),
             })
           "

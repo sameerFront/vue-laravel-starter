@@ -5,6 +5,7 @@ import { fakeAdapter, isCsrfCall, restoreAdapter } from '@/__tests__/helpers/fak
 import { makeUser } from '@/__tests__/fixtures/user'
 import { resetCsrfCookie } from '@/api'
 import { useAuthStore } from '@/stores/auth'
+import { useLocaleStore } from '@/stores/locale'
 
 import RegisterPage from '../RegisterPage.vue'
 import { bodyOf, mountPage } from './mountPage'
@@ -47,6 +48,14 @@ describe('RegisterPage', () => {
     expect(wrapper.get('#password-description').text()).toBe('At least 8 characters.')
     expect(wrapper.get('#password_confirmation').attributes('autocomplete')).toBe('new-password')
     expect(wrapper.get('[data-test="login-link"]').attributes('href')).toBe('/login')
+  })
+
+  it('shows the password hint with the minimum length in the locale digits', async () => {
+    const { wrapper } = await mountPage(RegisterPage, '/register')
+    expect(wrapper.get('#password-description').text()).toBe('At least 8 characters.')
+
+    await useLocaleStore().setLocale('ar')
+    expect(wrapper.get('#password-description').text()).toBe('٨ أحرف على الأقل.')
   })
 
   it('registers and goes to the verify-email page', async () => {

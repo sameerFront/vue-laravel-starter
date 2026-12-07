@@ -29,6 +29,8 @@ const en = {
     networkError: "Can't reach the server. Check your connection and try again.",
     showPassword: 'Show password',
     hidePassword: 'Hide password',
+    // Under new-password fields; {min} is the locale-formatted minimum length.
+    passwordHint: 'At least {min} characters.',
   },
   app: {
     name: 'Vue + Laravel Starter',
