@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
@@ -45,10 +46,12 @@ class User extends Authenticatable implements MustVerifyEmail
 
     /**
      * Auth emails go through the queue so requests don't wait on the mail server.
+     * The worker doesn't see the request, so the locale negotiated for it
+     * (SetLocale middleware) is stored on the notification.
      */
     public function sendEmailVerificationNotification(): void
     {
-        $this->notify(new QueuedVerifyEmail);
+        $this->notify((new QueuedVerifyEmail)->locale(App::getLocale()));
     }
 
     /**
@@ -56,7 +59,7 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     public function sendPasswordResetNotification($token): void
     {
-        $this->notify(new QueuedResetPassword($token));
+        $this->notify((new QueuedResetPassword($token))->locale(App::getLocale()));
     }
 
     public function isAdmin(): bool
