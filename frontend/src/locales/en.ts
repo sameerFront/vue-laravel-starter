@@ -56,6 +56,17 @@ const en = {
       down: 'down',
     },
   },
+  errors: {
+    forbidden: {
+      title: 'Access denied',
+      description: "You don't have permission to view this page.",
+    },
+    notFound: {
+      title: 'Page not found',
+      description: "The page you're looking for doesn't exist or was moved.",
+    },
+    backHome: 'Back to home',
+  },
 }
 
 export type MessageSchema = typeof en

@@ -1,6 +1,6 @@
 import { AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
 
-import { http } from '..'
+import { http } from '@/api'
 
 export type FakeReply = { status: number; data?: unknown } | 'network'
 export type FakeHandler = (config: InternalAxiosRequestConfig) => FakeReply

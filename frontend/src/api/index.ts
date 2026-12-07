@@ -4,6 +4,7 @@ import { installInterceptors } from './interceptors'
 installInterceptors(http)
 
 export { http }
+export { authApi } from './auth'
 export { apiConfig, configureApi, resetApiConfig, type ApiConfig } from './config'
 export { CSRF_COOKIE_URL, ensureCsrfCookie, resetCsrfCookie } from './csrf'
 export {

@@ -14,7 +14,7 @@ import {
   ValidationError,
 } from '..'
 import { installInterceptors } from '../interceptors'
-import { fakeAdapter, isCsrfCall, restoreAdapter } from './fakeAdapter'
+import { fakeAdapter, isCsrfCall, restoreAdapter } from '@/__tests__/helpers/fakeAdapter'
 
 async function catchError(promise: Promise<unknown>): Promise<unknown> {
   try {
