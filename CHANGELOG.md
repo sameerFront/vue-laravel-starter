@@ -50,6 +50,7 @@ First release: a Laravel 13 + Vue 3 starter kit with Arabic (RTL) and English (L
 
 ### Fixed
 - Users header said "No users yet" when a search matched nothing; it now counts matches (#71).
+- The backend test suite failed inside Docker because the stack's `APP_DEMO=true` leaked into tests (#74).
 
 [Unreleased]: https://github.com/sameerFront/vue-laravel-starter/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/sameerFront/vue-laravel-starter/releases/tag/v1.0.0
