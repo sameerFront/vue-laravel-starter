@@ -7,6 +7,7 @@ use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\RolesAndPermissionsSeeder;
 use Spatie\Permission\Models\Permission as PermissionModel;
 use Spatie\Permission\Models\Role as RoleModel;
+use Spatie\Permission\PermissionRegistrar;
 
 it('seeds every role and permission from the enums', function () {
     expect(RoleModel::pluck('name')->sort()->values()->all())
@@ -76,4 +77,19 @@ it('provides factory states for each role', function () {
     expect(User::factory()->admin()->create()->hasRole(Role::Admin->value))->toBeTrue()
         ->and(User::factory()->manager()->create()->hasRole(Role::Manager->value))->toBeTrue()
         ->and(User::factory()->regular()->create()->hasRole(Role::User->value))->toBeTrue();
+});
+
+it('seeds an empty database through DatabaseSeeder', function () {
+    // Reproduces `migrate:fresh --seed`: DatabaseSeeder runs WithoutModelEvents, so
+    // spatie's model events can't clear the permission cache while seeding.
+    User::query()->delete();
+    RoleModel::query()->delete();
+    PermissionModel::query()->delete();
+    app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+    $this->seed(DatabaseSeeder::class);
+
+    expect(User::count())->toBe(count(DatabaseSeeder::DEMO_USERS))
+        ->and(RoleModel::findByName(Role::User->value, 'web')->hasPermissionTo(Permission::DashboardView->value))
+        ->toBeTrue();
 });
