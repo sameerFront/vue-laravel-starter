@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Users\IndexUsersRequest;
 use App\Http\Resources\UserResource;
+use App\Models\User;
 use App\Queries\UserIndexQuery;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
@@ -16,5 +17,10 @@ class UserController extends Controller
         $params = $request->validated();
 
         return UserResource::collection($query->handle($params));
+    }
+
+    public function show(User $user): UserResource
+    {
+        return UserResource::make($user->load(UserResource::RELATIONS));
     }
 }

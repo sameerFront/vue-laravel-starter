@@ -8,4 +8,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/users', [UserController::class, 'index'])
         ->can('viewAny', User::class)
         ->name('users.index');
+
+    Route::get('/users/{user}', [UserController::class, 'show'])
+        ->can('view', 'user')
+        ->name('users.show');
 });
