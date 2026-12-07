@@ -8,6 +8,7 @@
 import activity from './activity'
 import auth from './auth'
 import dashboard from './dashboard'
+import dataTable from './dataTable'
 import password from './password'
 import profile from './profile'
 import users from './users'
@@ -21,6 +22,7 @@ const en = {
   users,
   activity,
   profile,
+  dataTable,
   form: {
     // Shown when a request fails for a reason other than validation.
     unexpectedError: 'Something went wrong. Please try again.',

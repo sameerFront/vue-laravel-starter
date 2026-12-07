@@ -73,18 +73,6 @@ const users = {
     deleting: 'Deleting…',
     deleted: '{name} was deleted.',
   },
-  // Generic data-table strings (DataTable / DataTablePagination). Move to a
-  // shared locale module when the table is extracted into the UI kit.
-  dataTable: {
-    pagination: 'Pagination',
-    previous: 'Previous',
-    next: 'Next',
-    previousPage: 'Go to previous page',
-    nextPage: 'Go to next page',
-    pageOf: 'Page {page} of {pages}',
-    range: '{from}–{to} of {total}',
-    rowsPerPage: 'Rows per page',
-  },
 }
 
 export default users

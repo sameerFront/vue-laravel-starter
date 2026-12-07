@@ -2,6 +2,7 @@ import type { MessageSchema } from '../en'
 import activity from './activity'
 import auth from './auth'
 import dashboard from './dashboard'
+import dataTable from './dataTable'
 import password from './password'
 import profile from './profile'
 import users from './users'
@@ -15,6 +16,7 @@ const ar: MessageSchema = {
   users,
   activity,
   profile,
+  dataTable,
   form: {
     unexpectedError: 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
     networkError: 'تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.',
