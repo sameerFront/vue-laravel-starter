@@ -40,6 +40,8 @@ Demo accounts (password `password`):
 | manager@example.com | Manager (no user deletion) |
 | user@example.com | User (dashboard only) |
 
+The local stack runs in **demo mode** (`APP_DEMO=true`, see `docker-compose.yml`): seeding also adds ~50 users and two months of activity, and the `scheduler` service runs `php artisan demo:reset` every night at 03:00 to wipe and reseed everything. Start the stack with `APP_DEMO=false` to keep your own data.
+
 To change host ports or database credentials, copy `.env.example` to `.env` in the project root before the first `up`.
 
 ### How it's wired
