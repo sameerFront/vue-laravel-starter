@@ -31,9 +31,11 @@ const title = computed(() => (route.meta.titleKey ? t(route.meta.titleKey) : '')
 async function logout(): Promise<void> {
   try {
     await auth.logout()
-  } finally {
-    await router.replace(GUARD_PATHS.login)
+  } catch {
+    // The store forgets the session locally even when the request fails
+    // (e.g. offline or already expired), so leaving is still correct.
   }
+  await router.replace(GUARD_PATHS.login)
 }
 </script>
 
