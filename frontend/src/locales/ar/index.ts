@@ -38,6 +38,16 @@ const ar: MessageSchema = {
     label: 'اللغة',
     switchTo: 'English',
   },
+  roles: {
+    admin: 'مدير النظام',
+    manager: 'مشرف',
+    user: 'مستخدم',
+  },
+  common: {
+    retry: 'إعادة المحاولة',
+    loading: 'جارٍ التحميل…',
+    loadError: 'تعذّر تحميل هذه البيانات.',
+  },
   nav: {
     label: 'التنقل الرئيسي',
     dashboard: 'لوحة التحكم',

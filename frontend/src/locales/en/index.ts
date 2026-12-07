@@ -47,6 +47,16 @@ const en = {
     // Name of the *other* language, shown on the switcher button.
     switchTo: 'العربية',
   },
+  roles: {
+    admin: 'Admin',
+    manager: 'Manager',
+    user: 'User',
+  },
+  common: {
+    retry: 'Try again',
+    loading: 'Loading…',
+    loadError: "Couldn't load this data.",
+  },
   nav: {
     label: 'Main navigation',
     dashboard: 'Dashboard',
