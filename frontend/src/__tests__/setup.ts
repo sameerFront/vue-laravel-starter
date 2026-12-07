@@ -1,8 +1,12 @@
 import { config } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, vi } from 'vitest'
+import { beforeEach, expect, vi } from 'vitest'
+import * as axeMatchers from 'vitest-axe/matchers'
 
 import { DEFAULT_LOCALE, i18n } from '@/plugins/i18n'
+
+// `expect(await axe(element)).toHaveNoViolations()` (see helpers/axe.ts).
+expect.extend(axeMatchers)
 
 // Every mounted component can use $t / useI18n.
 config.global.plugins = [i18n]
