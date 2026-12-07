@@ -36,6 +36,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { useFormat } from '@/composables/useFormat'
+import { initials } from '@/lib/initials'
 import {
   booleanFilter,
   enumFilter,
@@ -48,7 +49,6 @@ import type { User, UserSortColumn } from '@/types/user'
 
 import DeleteUserDialog from './components/DeleteUserDialog.vue'
 import UserFormDialog from './components/UserFormDialog.vue'
-import { initials } from './initials'
 import { canCreate, canDelete, canEdit } from './permissions'
 
 interface UserFilters {

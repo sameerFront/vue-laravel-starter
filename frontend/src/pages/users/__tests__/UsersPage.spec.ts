@@ -13,7 +13,6 @@ import { useLocaleStore } from '@/stores/locale'
 import { Role } from '@/types/permissions'
 import type { User } from '@/types/user'
 
-import { initials } from '../initials'
 import UsersPage from '../UsersPage.vue'
 
 const users: User[] = [
@@ -284,16 +283,5 @@ describe('UsersPage', () => {
     ])
     expect(rows[1]?.find('[data-test="status-unverified"]').text()).toBe('غير موثّق')
     expect(wrapper.get('[data-test="users-count"]').text()).toBe('عدد المستخدمين: ٤٠')
-  })
-})
-
-describe('initials', () => {
-  it.each([
-    ['Jane Q. Doe', 'JD'],
-    ['omar', 'O'],
-    ['  سارة   أحمد ', 'سأ'],
-    ['', ''],
-  ])('%s → %s', (name, expected) => {
-    expect(initials(name)).toBe(expected)
   })
 })

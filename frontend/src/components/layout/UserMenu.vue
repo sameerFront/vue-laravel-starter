@@ -14,6 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { initials } from '@/lib/initials'
 import type { LayoutUser } from '@/types/navigation'
 
 const props = defineProps<{ user: LayoutUser | null }>()
@@ -22,17 +23,7 @@ const emit = defineEmits<{ logout: [] }>()
 
 const { t } = useI18n()
 
-/** Up to two initials from the first and last words of the name ("Jane Q. Doe" → "JD"). */
-const initials = computed(() => {
-  const words = (props.user?.name ?? '').trim().split(/\s+/).filter(Boolean)
-  const first = words[0]
-  if (!first) return ''
-  const last = words.length > 1 ? words[words.length - 1] : undefined
-  return [first, last]
-    .filter((word): word is string => Boolean(word))
-    .map((word) => Array.from(word)[0]?.toLocaleUpperCase() ?? '')
-    .join('')
-})
+const userInitials = computed(() => initials(props.user?.name))
 </script>
 
 <template>
@@ -48,7 +39,7 @@ const initials = computed(() => {
         <Avatar>
           <AvatarImage v-if="user.avatarUrl" :src="user.avatarUrl" alt="" />
           <AvatarFallback data-test="user-initials">
-            <template v-if="initials">{{ initials }}</template>
+            <template v-if="userInitials">{{ userInitials }}</template>
             <UserIcon v-else class="size-4" aria-hidden="true" />
           </AvatarFallback>
         </Avatar>
