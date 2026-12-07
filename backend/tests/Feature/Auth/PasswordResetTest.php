@@ -1,8 +1,8 @@
 <?php
 
 use App\Models\User;
+use App\Notifications\Auth\QueuedResetPassword;
 use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -22,7 +22,7 @@ it('emails a reset link that opens the SPA', function () {
         ->assertOk()
         ->assertJsonPath('message', __(Password::RESET_LINK_SENT));
 
-    Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user) {
+    Notification::assertSentTo($user, QueuedResetPassword::class, function (QueuedResetPassword $notification) use ($user) {
         $url = $notification->toMail($user)->actionUrl;
 
         expect($url)->toStartWith('https://spa.test/reset-password?')
@@ -110,7 +110,7 @@ it('sends the reset email in Arabic when asked in Arabic', function () {
 
     postJson('/api/forgot-password', ['email' => $user->email], ['Accept-Language' => 'ar'])->assertOk();
 
-    Notification::assertSentTo($user, ResetPassword::class, function (ResetPassword $notification) use ($user) {
+    Notification::assertSentTo($user, QueuedResetPassword::class, function (QueuedResetPassword $notification) use ($user) {
         expect($notification->toMail($user)->subject)->toBe('إعادة تعيين كلمة المرور');
 
         return true;
