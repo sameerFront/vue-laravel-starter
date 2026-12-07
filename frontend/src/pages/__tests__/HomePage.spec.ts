@@ -30,4 +30,21 @@ describe('HomePage', () => {
 
     expect(wrapper.find('[data-test="health-error"]').exists()).toBe(true)
   })
+
+  it('cycles the theme from the toggle button', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
+    localStorage.setItem('theme', 'light')
+
+    const wrapper = mount(HomePage)
+    const toggle = wrapper.get('[data-test="theme-toggle"]')
+    expect(toggle.text()).toContain('light')
+
+    await toggle.trigger('click')
+    expect(toggle.text()).toContain('dark')
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+
+    await toggle.trigger('click')
+    expect(toggle.text()).toContain('system')
+    expect(localStorage.getItem('theme')).toBe('system')
+  })
 })
