@@ -7,6 +7,7 @@ const ar: MessageSchema = {
   },
   theme: {
     label: 'المظهر: {mode}',
+    toggle: 'تغيير المظهر (الحالي: {mode})',
     mode: {
       light: 'فاتح',
       dark: 'داكن',
@@ -16,6 +17,28 @@ const ar: MessageSchema = {
   locale: {
     label: 'اللغة',
     switchTo: 'English',
+  },
+  nav: {
+    label: 'التنقل الرئيسي',
+    dashboard: 'لوحة التحكم',
+    users: 'المستخدمون',
+    activity: 'النشاط',
+    profile: 'الملف الشخصي',
+  },
+  layout: {
+    toggleSidebar: 'إظهار الشريط الجانبي أو إخفاؤه',
+    collapseSidebar: 'طيّ الشريط الجانبي',
+    expandSidebar: 'توسيع الشريط الجانبي',
+    openMenu: 'فتح القائمة',
+    closeMenu: 'إغلاق القائمة',
+    menuTitle: 'التنقل',
+    skipToContent: 'الانتقال إلى المحتوى الرئيسي',
+  },
+  userMenu: {
+    label: 'قائمة الحساب',
+    profile: 'الملف الشخصي',
+    logout: 'تسجيل الخروج',
+    guest: 'زائر',
   },
   health: {
     title: 'حالة الخادم',
