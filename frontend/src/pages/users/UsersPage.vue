@@ -2,13 +2,17 @@
 import {
   BadgeCheckIcon,
   CircleDashedIcon,
+  EllipsisIcon,
   FilterXIcon,
+  PencilIcon,
+  PlusIcon,
   SearchIcon,
   SearchXIcon,
+  Trash2Icon,
   UsersIcon,
   XIcon,
 } from '@lucide/vue'
-import { computed, useId } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import { usersApi } from '@/api'
@@ -16,6 +20,13 @@ import { DataTable, DataTablePagination, type DataTableColumn } from '@/componen
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge, type BadgeVariants } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -31,10 +42,14 @@ import {
   toSortParam,
   useServerTable,
 } from '@/composables/useServerTable'
-import { Role, type RoleName } from '@/types/permissions'
+import { useAuthStore } from '@/stores/auth'
+import { Permission, Role, type RoleName } from '@/types/permissions'
 import type { User, UserSortColumn } from '@/types/user'
 
+import DeleteUserDialog from './components/DeleteUserDialog.vue'
+import UserFormDialog from './components/UserFormDialog.vue'
 import { initials } from './initials'
+import { canCreate, canDelete, canEdit } from './permissions'
 
 interface UserFilters {
   role: RoleName | null
@@ -43,7 +58,10 @@ interface UserFilters {
 
 const { t } = useI18n()
 const { date, number } = useFormat()
+const auth = useAuthStore()
 const searchId = useId()
+const headingId = useId()
+const addButtonId = useId()
 
 const ROLES = Object.values(Role)
 /** Select value for "no filter" (reka-ui reserves the empty string). */
@@ -88,6 +106,62 @@ const {
     ),
 })
 
+// ---- row actions -------------------------------------------------------------
+
+const showCreate = computed(() => canCreate(auth.user))
+/** The actions column only exists for people who can edit or delete someone. */
+const showActions = computed(
+  () => auth.can(Permission.UsersUpdate) || auth.can(Permission.UsersDelete),
+)
+const rowCanEdit = (user: User) => canEdit(auth.user, user)
+const rowCanDelete = (user: User) => canDelete(auth.user, user)
+
+const formOpen = ref(false)
+const editingUser = ref<User | null>(null)
+const deleteOpen = ref(false)
+const deletingUser = ref<User | null>(null)
+
+/** Id of the element that gets focus back when a dialog closes. */
+const focusTargetId = ref<string | null>(null)
+const returnFocus = () =>
+  focusTargetId.value ? document.getElementById(focusTargetId.value) : null
+const actionsTriggerId = (user: User) => `${headingId}-actions-${user.id}`
+
+function openCreate(): void {
+  editingUser.value = null
+  focusTargetId.value = addButtonId
+  formOpen.value = true
+}
+
+function openEdit(user: User): void {
+  editingUser.value = user
+  focusTargetId.value = actionsTriggerId(user)
+  formOpen.value = true
+}
+
+function openDelete(user: User): void {
+  deletingUser.value = user
+  focusTargetId.value = actionsTriggerId(user)
+  deleteOpen.value = true
+}
+
+/** A dialog opened from the menu takes focus; don't let the closing menu grab it back. */
+function onMenuCloseAutoFocus(event: Event): void {
+  if (formOpen.value || deleteOpen.value) event.preventDefault()
+}
+
+function onSaved(user: User): void {
+  if (user.id === auth.user?.id) auth.setUser(user)
+  void refresh()
+}
+
+function onDeleted(): void {
+  // The row (and its menu button) is going away: land on the page heading instead.
+  focusTargetId.value = headingId
+  if (rows.value.length === 1 && page.value > 1) setPage(page.value - 1)
+  else void refresh()
+}
+
 const columns = computed<DataTableColumn[]>(() => [
   {
     key: 'user',
@@ -100,7 +174,9 @@ const columns = computed<DataTableColumn[]>(() => [
   { key: 'roles', label: t('users.columns.roles') },
   { key: 'verified', label: t('users.columns.verified') },
   { key: 'created_at', label: t('users.columns.joined'), sortable: true },
-  // Wave 5 adds row actions here: { key: 'actions', label, align: 'end', hideLabel: true }.
+  ...(showActions.value
+    ? [{ key: 'actions', label: t('users.actions.column'), align: 'end', hideLabel: true } as const]
+    : []),
 ])
 
 const roleModel = computed({
@@ -127,14 +203,23 @@ const showPagination = computed(() => !error.value && (meta.value?.total ?? 0) >
   <div class="grid min-w-0 gap-6">
     <header class="flex flex-wrap items-end justify-between gap-2">
       <div class="grid gap-1">
-        <h2 class="text-2xl font-semibold tracking-tight">{{ t('users.title') }}</h2>
+        <h2
+          :id="headingId"
+          tabindex="-1"
+          class="text-2xl font-semibold tracking-tight outline-none"
+        >
+          {{ t('users.title') }}
+        </h2>
         <p class="text-muted-foreground min-h-5 text-sm" data-test="users-count">
           <template v-if="total !== null">
             {{ t('users.count', { count: number(total) }, total) }}
           </template>
         </p>
       </div>
-      <!-- Wave 5: the "Add user" button goes here. -->
+      <Button v-if="showCreate" :id="addButtonId" data-test="add-user" @click="openCreate">
+        <PlusIcon data-icon="inline-start" aria-hidden="true" />
+        {{ t('users.actions.add') }}
+      </Button>
     </header>
 
     <div role="search" class="flex flex-col gap-3 md:flex-row md:items-center">
@@ -277,6 +362,43 @@ const showPagination = computed(() => !error.value && (meta.value?.total ?? 0) >
         <span v-else class="text-muted-foreground" aria-hidden="true">—</span>
       </template>
 
+      <template #cell-actions="{ row }">
+        <DropdownMenu v-if="rowCanEdit(row) || rowCanDelete(row)">
+          <DropdownMenuTrigger as-child>
+            <Button
+              :id="actionsTriggerId(row)"
+              variant="ghost"
+              size="icon-sm"
+              :aria-label="t('users.actions.menu', { name: row.name })"
+              data-test="row-actions"
+            >
+              <EllipsisIcon aria-hidden="true" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            align="end"
+            class="w-40"
+            data-test="row-actions-menu"
+            @close-auto-focus="onMenuCloseAutoFocus"
+          >
+            <DropdownMenuItem v-if="rowCanEdit(row)" data-test="row-edit" @select="openEdit(row)">
+              <PencilIcon aria-hidden="true" />
+              {{ t('users.actions.edit') }}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator v-if="rowCanEdit(row) && rowCanDelete(row)" />
+            <DropdownMenuItem
+              v-if="rowCanDelete(row)"
+              variant="destructive"
+              data-test="row-delete"
+              @select="openDelete(row)"
+            >
+              <Trash2Icon aria-hidden="true" />
+              {{ t('users.actions.delete') }}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </template>
+
       <template #empty>
         <div
           v-if="hasActiveFilters"
@@ -316,6 +438,19 @@ const showPagination = computed(() => !error.value && (meta.value?.total ?? 0) >
       :per-page-options="perPageOptions"
       @update:page="setPage"
       @update:per-page="setPerPage"
+    />
+
+    <UserFormDialog
+      v-model:open="formOpen"
+      :user="editingUser"
+      :return-focus="returnFocus"
+      @saved="onSaved"
+    />
+    <DeleteUserDialog
+      v-model:open="deleteOpen"
+      :user="deletingUser"
+      :return-focus="returnFocus"
+      @deleted="onDeleted"
     />
   </div>
 </template>
