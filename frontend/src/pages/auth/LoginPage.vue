@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { CircleAlertIcon, LoaderCircleIcon } from '@lucide/vue'
+import { CircleAlertIcon, LoaderCircleIcon, SparklesIcon } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
@@ -19,11 +19,26 @@ const auth = useAuthStore()
 const route = useRoute()
 const router = useRouter()
 
-const { values, errors, generalError, processing, submit, clearError } = useForm({
+const { values, errors, generalError, processing, submit, clearError, clearErrors } = useForm({
   email: '',
   password: '',
   remember: false,
 } satisfies Required<LoginPayload>)
+
+/** Seeded accounts (see the backend's DatabaseSeeder); shown only for demos. */
+const showDemoAccounts = import.meta.env.VITE_SHOW_DEMO_ACCOUNTS === 'true'
+const DEMO_PASSWORD = 'password'
+const demoAccounts = [
+  { role: 'admin', email: 'admin@example.com' },
+  { role: 'manager', email: 'manager@example.com' },
+  { role: 'user', email: 'user@example.com' },
+] as const
+
+function fillDemoAccount(email: string): void {
+  values.email = email
+  values.password = DEMO_PASSWORD
+  clearErrors()
+}
 
 async function onSubmit(): Promise<void> {
   const user = await submit((payload) => auth.login(payload))
@@ -124,6 +139,36 @@ const linkClass =
           {{ processing ? t('auth.login.submitting') : t('auth.login.submit') }}
         </Button>
       </form>
+
+      <section
+        v-if="showDemoAccounts"
+        aria-labelledby="demo-accounts-title"
+        class="bg-muted/50 grid gap-3 rounded-lg border border-dashed p-3"
+        data-test="demo-accounts"
+      >
+        <div class="grid gap-0.5">
+          <h2 id="demo-accounts-title" class="flex items-center gap-1.5 text-sm font-medium">
+            <SparklesIcon class="text-primary size-4" aria-hidden="true" />
+            {{ t('auth.demo.title') }}
+          </h2>
+          <p class="text-muted-foreground text-xs">{{ t('auth.demo.description') }}</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <Button
+            v-for="account in demoAccounts"
+            :key="account.role"
+            type="button"
+            variant="outline"
+            size="sm"
+            :aria-label="t('auth.demo.fill', { role: t(`auth.demo.roles.${account.role}`) })"
+            :title="account.email"
+            :data-test="`demo-${account.role}`"
+            @click="fillDemoAccount(account.email)"
+          >
+            {{ t(`auth.demo.roles.${account.role}`) }}
+          </Button>
+        </div>
+      </section>
 
       <p class="text-muted-foreground text-center text-sm">
         {{ t('auth.login.noAccount') }}

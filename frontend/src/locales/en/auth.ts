@@ -27,6 +27,16 @@ const auth = {
     loginLink: 'Sign in',
     success: 'Account created. Check your inbox to verify your email.',
   },
+  demo: {
+    title: 'Demo accounts',
+    description: 'Fill in the form with a seeded account.',
+    fill: 'Fill in the {role} demo account',
+    roles: {
+      admin: 'Admin',
+      manager: 'Manager',
+      user: 'User',
+    },
+  },
 }
 
 export default auth

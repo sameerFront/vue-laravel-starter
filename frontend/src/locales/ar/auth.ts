@@ -28,6 +28,16 @@ const auth: MessageSchema['auth'] = {
     loginLink: 'تسجيل الدخول',
     success: 'تم إنشاء الحساب. تحقّق من بريدك الوارد لتأكيد بريدك الإلكتروني.',
   },
+  demo: {
+    title: 'حسابات تجريبية',
+    description: 'املأ النموذج بأحد الحسابات المُعدّة مسبقًا.',
+    fill: 'تعبئة حساب {role} التجريبي',
+    roles: {
+      admin: 'المدير العام',
+      manager: 'المشرف',
+      user: 'المستخدم',
+    },
+  },
 }
 
 export default auth
