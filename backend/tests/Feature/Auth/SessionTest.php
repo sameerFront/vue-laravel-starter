@@ -24,6 +24,7 @@ it('returns the current user resource', function () {
             'name' => $user->name,
             'email' => $user->email,
             'email_verified_at' => $user->email_verified_at?->toIso8601String(),
+            'avatar_url' => null,
             'created_at' => $user->created_at?->toIso8601String(),
             'roles' => ['user'],
             'permissions' => ['dashboard.view'],
