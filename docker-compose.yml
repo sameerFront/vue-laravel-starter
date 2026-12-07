@@ -1,5 +1,12 @@
 name: vue-laravel-starter
 
+# Shared by every PHP service. APP_DEMO overrides backend/.env: the local stack
+# is a demo by default (demo data on `migrate --seed`, nightly `demo:reset`).
+# Run `APP_DEMO=false docker compose up` to keep your own data.
+x-php-env: &php-env
+  COMPOSER_HOME: /var/www/.composer
+  APP_DEMO: ${APP_DEMO:-true}
+
 x-php: &php
   build:
     context: .
@@ -10,7 +17,7 @@ x-php: &php
       INSTALL_XDEBUG: ${INSTALL_XDEBUG:-false}
   image: vue-laravel-starter/php:dev
   environment:
-    COMPOSER_HOME: /var/www/.composer
+    <<: *php-env
   volumes:
     - ./backend:/var/www/backend
     # vendor/ lives in a volume: reading thousands of files over a Windows/macOS
@@ -41,9 +48,20 @@ services:
   queue:
     <<: *php
     environment:
-      COMPOSER_HOME: /var/www/.composer
+      <<: *php-env
       APP_SETUP: "false"
     command: ["php", "artisan", "queue:work", "--tries=3", "--sleep=1"]
+    depends_on:
+      app:
+        condition: service_healthy
+
+  # Runs scheduled tasks (routes/console.php), e.g. the nightly demo reset.
+  scheduler:
+    <<: *php
+    environment:
+      <<: *php-env
+      APP_SETUP: "false"
+    command: ["php", "artisan", "schedule:work"]
     depends_on:
       app:
         condition: service_healthy
