@@ -1,6 +1,18 @@
-import type { MessageSchema } from './en'
+import type { MessageSchema } from '../en'
+import auth from './auth'
+import dashboard from './dashboard'
+import password from './password'
+import verification from './verification'
 
 const ar: MessageSchema = {
+  auth,
+  password,
+  verification,
+  dashboard,
+  form: {
+    unexpectedError: 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
+    networkError: 'تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.',
+  },
   app: {
     name: 'قالب Vue + Laravel',
     tagline: 'الأساس جاهز، والميزات تُضاف مرحلةً بعد مرحلة.',

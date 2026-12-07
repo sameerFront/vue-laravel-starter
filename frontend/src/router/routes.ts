@@ -1,23 +1,19 @@
 import type { RouteRecordRaw } from 'vue-router'
 
+import { appRoutes } from './modules/app'
+import { authRoutes } from './modules/auth'
+import { errorRoutes } from './modules/errors'
+import { passwordRoutes } from './modules/password'
+import { verificationRoutes } from './modules/verification'
+
 /**
  * Route meta drives the auth guard (see guards.ts): `requiresAuth`, `guestOnly`,
- * `requiresVerified`, `permission`. Auth pages and the dashboard arrive in Wave 3.
+ * `requiresVerified`, `permission`. Each feature owns a module in ./modules.
  */
 export const routes: RouteRecordRaw[] = [
-  {
-    path: '/',
-    name: 'home',
-    component: () => import('@/pages/HomePage.vue'),
-  },
-  {
-    path: '/403',
-    name: 'forbidden',
-    component: () => import('@/pages/errors/ForbiddenPage.vue'),
-  },
-  {
-    path: '/:pathMatch(.*)*',
-    name: 'not-found',
-    component: () => import('@/pages/errors/NotFoundPage.vue'),
-  },
+  ...appRoutes,
+  ...authRoutes,
+  ...passwordRoutes,
+  ...verificationRoutes,
+  ...errorRoutes,
 ]

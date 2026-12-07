@@ -1,8 +1,25 @@
 /**
  * English messages. This object defines the message schema: every other locale
  * is typed against it, so a missing or extra key fails `vue-tsc`.
+ *
+ * Shared strings live here; each feature keeps its own module (./auth.ts ...)
+ * so features developed in parallel don't edit the same file.
  */
+import auth from './auth'
+import dashboard from './dashboard'
+import password from './password'
+import verification from './verification'
+
 const en = {
+  auth,
+  password,
+  verification,
+  dashboard,
+  form: {
+    // Shown when a request fails for a reason other than validation.
+    unexpectedError: 'Something went wrong. Please try again.',
+    networkError: "Can't reach the server. Check your connection and try again.",
+  },
   app: {
     name: 'Vue + Laravel Starter',
     tagline: 'Foundation is up. Features land wave by wave.',
