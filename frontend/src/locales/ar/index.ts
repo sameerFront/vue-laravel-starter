@@ -12,6 +12,8 @@ const ar: MessageSchema = {
   form: {
     unexpectedError: 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
     networkError: 'تعذّر الاتصال بالخادم. تحقق من اتصالك وحاول مرة أخرى.',
+    showPassword: 'إظهار كلمة المرور',
+    hidePassword: 'إخفاء كلمة المرور',
   },
   app: {
     name: 'قالب Vue + Laravel',
