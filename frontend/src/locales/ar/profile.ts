@@ -1,5 +1,52 @@
 import type { MessageSchema } from '../en'
 
-const profile: MessageSchema['profile'] = {}
+const profile: MessageSchema['profile'] = {
+  description: 'أدِر بياناتك الشخصية وصورتك الشخصية وكلمة المرور.',
+  info: {
+    title: 'معلومات الملف الشخصي',
+    description: 'حدّث اسمك وبريدك الإلكتروني.',
+    name: 'الاسم الكامل',
+    email: 'البريد الإلكتروني',
+    roles: 'الأدوار',
+    memberSince: 'عضو منذ {date}',
+    emailChangeNote: 'سنرسل رابط تأكيد إلى العنوان الجديد، وعليك تأكيده قبل المتابعة.',
+    save: 'حفظ التغييرات',
+    saving: 'جارٍ الحفظ…',
+    saved: 'تم تحديث ملفك الشخصي.',
+    verifyNewEmail: 'تم تحديث ملفك الشخصي. افتح الرابط المُرسل إلى {email} لتأكيد عنوانك الجديد.',
+  },
+  avatar: {
+    title: 'الصورة الشخصية',
+    description: 'بصيغة JPG أو PNG أو WebP، بحجم أقصاه {size}.',
+    current: 'صورتك الشخصية',
+    preview: 'معاينة صورتك الشخصية الجديدة',
+    previewHint: 'هذه معاينة فقط. ارفعها لحفظها، أو ألغِ للإبقاء على صورتك الحالية.',
+    choose: 'اختيار صورة',
+    change: 'تغيير الصورة',
+    upload: 'رفع',
+    uploading: 'جارٍ الرفع…',
+    cancel: 'إلغاء',
+    remove: 'إزالة',
+    removing: 'جارٍ الإزالة…',
+    uploaded: 'تم تحديث صورتك الشخصية.',
+    removed: 'تمت إزالة صورتك الشخصية.',
+    invalidType: 'اختر صورة بصيغة JPG أو PNG أو WebP.',
+    tooLarge: 'يجب ألا يتجاوز حجم الصورة {size}.',
+    confirmTitle: 'إزالة صورتك الشخصية؟',
+    confirmDescription: 'ستظهر الأحرف الأولى من اسمك بدلًا منها، ويمكنك رفع صورة جديدة في أي وقت.',
+    confirmRemove: 'إزالة الصورة',
+  },
+  password: {
+    title: 'تغيير كلمة المرور',
+    description: 'استخدم كلمة مرور قوية لا تستخدمها في أي مكان آخر.',
+    current: 'كلمة المرور الحالية',
+    new: 'كلمة المرور الجديدة',
+    hint: '8 أحرف على الأقل.',
+    confirmation: 'تأكيد كلمة المرور الجديدة',
+    save: 'تحديث كلمة المرور',
+    saving: 'جارٍ التحديث…',
+    saved: 'تم تغيير كلمة المرور.',
+  },
+}
 
 export default profile
