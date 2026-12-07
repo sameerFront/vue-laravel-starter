@@ -1,21 +1,14 @@
 <script setup lang="ts">
-import { MonitorIcon, MoonIcon, SunIcon } from '@lucide/vue'
-import { computed, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import ThemeToggle from '@/components/layout/ThemeToggle.vue'
 import LocaleSwitcher from '@/components/LocaleSwitcher.vue'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useHealth } from '@/composables/useHealth'
-import { useThemeStore } from '@/stores/theme'
 
 const { health, error, loading, check } = useHealth()
-const theme = useThemeStore()
 const { t } = useI18n()
-
-const themeIcon = computed(
-  () => ({ light: SunIcon, dark: MoonIcon, system: MonitorIcon })[theme.mode],
-)
 
 const status = (value: 'ok' | 'down') => t(`health.status.${value}`)
 
@@ -28,10 +21,7 @@ onMounted(check)
       <h1 class="text-3xl font-bold">{{ t('app.name') }}</h1>
       <div class="flex items-center gap-2">
         <LocaleSwitcher />
-        <Button variant="outline" size="sm" data-test="theme-toggle" @click="theme.cycle()">
-          <component :is="themeIcon" data-icon="inline-start" />
-          {{ t('theme.label', { mode: t(`theme.mode.${theme.mode}`) }) }}
-        </Button>
+        <ThemeToggle variant="text" />
       </div>
     </div>
     <p class="text-muted-foreground">{{ t('app.tagline') }}</p>

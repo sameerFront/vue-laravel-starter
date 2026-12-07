@@ -9,6 +9,8 @@ const en = {
   },
   theme: {
     label: 'Theme: {mode}',
+    // Accessible label of the icon-only toggle.
+    toggle: 'Change theme (current: {mode})',
     mode: {
       light: 'light',
       dark: 'dark',
@@ -19,6 +21,28 @@ const en = {
     label: 'Language',
     // Name of the *other* language, shown on the switcher button.
     switchTo: 'العربية',
+  },
+  nav: {
+    label: 'Main navigation',
+    dashboard: 'Dashboard',
+    users: 'Users',
+    activity: 'Activity',
+    profile: 'Profile',
+  },
+  layout: {
+    toggleSidebar: 'Toggle sidebar',
+    collapseSidebar: 'Collapse sidebar',
+    expandSidebar: 'Expand sidebar',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    menuTitle: 'Navigation',
+    skipToContent: 'Skip to main content',
+  },
+  userMenu: {
+    label: 'Account menu',
+    profile: 'Profile',
+    logout: 'Log out',
+    guest: 'Guest',
   },
   health: {
     title: 'Backend health',
