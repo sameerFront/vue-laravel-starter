@@ -63,7 +63,7 @@ async function logout(): Promise<void> {
         data-test="logout-button"
         @click="logout"
       >
-        <LogOutIcon data-icon="inline-start" class="rtl:rotate-180" />
+        <LogOutIcon data-icon="inline-start" class="rtl:-scale-x-100" />
         {{ t('verification.notice.logout') }}
       </Button>
     </div>

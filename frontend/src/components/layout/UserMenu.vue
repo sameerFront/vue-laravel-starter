@@ -61,7 +61,7 @@ const userInitials = computed(() => initials(props.user?.name))
         </RouterLink>
       </DropdownMenuItem>
       <DropdownMenuItem variant="destructive" data-test="user-menu-logout" @select="emit('logout')">
-        <LogOutIcon class="rtl:rotate-180" aria-hidden="true" />
+        <LogOutIcon class="rtl:-scale-x-100" aria-hidden="true" />
         {{ t('userMenu.logout') }}
       </DropdownMenuItem>
     </DropdownMenuContent>

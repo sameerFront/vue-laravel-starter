@@ -7,6 +7,7 @@ import StatCard from '@/components/dashboard/StatCard.vue'
 import { DataTablePagination } from '@/components/data-table'
 import { makeRouter, navItems, user } from '@/components/layout/__tests__/fixtures'
 import SidebarNav from '@/components/layout/SidebarNav.vue'
+import UserMenu from '@/components/layout/UserMenu.vue'
 import DashboardLayout from '@/layouts/DashboardLayout.vue'
 import { useLayoutStore } from '@/stores/layout'
 import { useLocaleStore } from '@/stores/locale'
@@ -112,6 +113,26 @@ describe('RTL (Arabic)', () => {
         expect(icon.classes().some((name) => name.startsWith('rtl:'))).toBe(false)
       }
       expect(physicalClasses(wrapper.element)).toEqual([])
+    })
+  })
+
+  describe('UserMenu', () => {
+    it('mirrors the sign-out door instead of turning it upside down', async () => {
+      const router = await makeRouter()
+      wrapper = mount(UserMenu, {
+        props: { user: { name: 'سارة أحمد', email: 'sara@example.com' } },
+        global: { plugins: [router] },
+        attachTo: document.body,
+      })
+      expect(wrapper.get('[data-test="user-initials"]').text()).toBe('سأ')
+
+      await wrapper.get('[data-test="user-menu-trigger"]').trigger('keydown', { key: 'Enter' })
+      await flushPromises()
+
+      const icon = document.querySelector('[data-test="user-menu-logout"] svg')
+      expect(icon?.classList).toContain('rtl:-scale-x-100')
+      expect(icon?.classList).not.toContain('rtl:rotate-180')
+      expect(physicalClasses()).toEqual([])
     })
   })
 
