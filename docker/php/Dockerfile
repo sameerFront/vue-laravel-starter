@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM php:8.4-fpm-bookworm
+FROM php:8.6-fpm-bookworm
 
 ARG UID=1000
 ARG GID=1000
