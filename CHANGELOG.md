@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.0.1] - Unreleased
+## [1.0.1] - 2026-12-17
 
 ### Fixed
 - Selects and menus follow the locale direction; in Arabic they were laid out left-to-right (#86).
@@ -58,5 +58,6 @@ First release: a Laravel 13 + Vue 3 starter kit with Arabic (RTL) and English (L
 - Users header said "No users yet" when a search matched nothing; it now counts matches (#71).
 - The backend test suite failed inside Docker because the stack's `APP_DEMO=true` leaked into tests (#74).
 
-[Unreleased]: https://github.com/sameerFront/vue-laravel-starter/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/sameerFront/vue-laravel-starter/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/sameerFront/vue-laravel-starter/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sameerFront/vue-laravel-starter/releases/tag/v1.0.0
