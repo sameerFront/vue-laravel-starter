@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The shadcn-vue CLI is no longer installed; the state variants it provided live in `frontend/src/assets/shadcn-variants.css`. Run `npx shadcn-vue@latest add` to add components.
+
+### Security
+- Updated Laravel, Symfony, Guzzle and the npm dependencies; `composer audit` and `npm audit` report no known vulnerabilities.
+
 ## [1.0.1] - 2026-12-17
 
 ### Fixed
