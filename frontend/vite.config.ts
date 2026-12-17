@@ -37,6 +37,11 @@ export default defineConfig(({ mode }) => {
       host: '0.0.0.0',
       port: 5173,
       strictPort: true,
+      // Compile the shell and pages at startup, so the first visit to each
+      // page doesn't sit on a blank screen while Vite transforms it on demand.
+      warmup: {
+        clientFiles: ['./src/main.ts', './src/layouts/*.vue', './src/pages/**/*.vue'],
+      },
       // Behind nginx the browser talks to the public port, not 5173.
       hmr: env.VITE_HMR_CLIENT_PORT ? { clientPort: Number(env.VITE_HMR_CLIENT_PORT) } : undefined,
       // Bind-mounted sources on Windows/macOS don't emit file events inside Docker.
