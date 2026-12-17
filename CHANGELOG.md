@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - Unreleased
+
+### Fixed
+- Selects and menus follow the locale direction; in Arabic they were laid out left-to-right (#86).
+- The Vite dev server compiles the pages at startup, so the first visit to each page in Docker no longer shows a blank screen for several seconds (#86).
+
 ## [1.0.0] - 2026-12-08
 
 First release: a Laravel 13 + Vue 3 starter kit with Arabic (RTL) and English (LTR) support.
